@@ -29,6 +29,9 @@
 "line_sd_log2","05","Schwartzentruber 2018","sensory neurons","RNA-seq","log2 TPM",0.547,0.4132,0.7812,"quartiles across features",102
 "line_sd_log2","05","Schwartzentruber 2018","sensory neurons, genes shared with iPSCs","RNA-seq","log2 TPM",0.5172,0.3967,0.6975,"quartiles across features",102
 "line_sd_log2","05","Kilpinen 2017","iPSCs, genes shared with sensory neurons","RNA-seq","log2 TPM",0.3874,0.3084,0.4876,"quartiles across features",129
+"line_sd_log2","05","Zhao 2020","cerebral organoids","RNA-seq","log2 RPKM (cqn)",0.2672,0.1881,0.4161,"quartiles across features",20
+"line_sd_log2","05","Zhao 2020","cerebral organoids, genes shared with iPSCs","RNA-seq","log2 RPKM (cqn)",0.2308,0.1694,0.3423,"quartiles across features",20
+"line_sd_log2","05","Kilpinen 2017","iPSCs, genes shared with cerebral organoids","RNA-seq","log2 TPM",0.3935,0.3131,0.4965,"quartiles across features",129
 "beta_resid","04","Alasoo 2018","macrophages","RNA-seq","IFNg, batch within stimulation date, mean fold change <1.1",0.4685,NA,NA,NA,76
 "beta_resid","04","Alasoo 2018","macrophages","RNA-seq","IFNg, batch within stimulation date, mean fold change 1.1-1.2",1.427,NA,NA,NA,76
 "beta_resid","04","Alasoo 2018","macrophages","RNA-seq","IFNg, batch within stimulation date, mean fold change 1.2-1.5",2.707,NA,NA,NA,76

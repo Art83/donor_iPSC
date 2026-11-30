@@ -604,11 +604,16 @@ cat("\n=== PART H: Measured AD effect sizes ===\n\n")
 effects_tbl <- read.csv("tables/effects_summary.csv", stringsAsFactors = FALSE)
 variance_tbl <- read.csv("tables/variance_specs.csv", stringsAsFactors = FALSE)
 ad <- effects_tbl[effects_tbl$contrast == "human: AD vs control", ]
+ad_rna <- effects_tbl[effects_tbl$contrast == "human: AD vs control, RNA", ]
+above_null <- function(r) sqrt(pmax(c(r$median_abs_d^2 - r$null_median^2, r$q90_abs_d^2 - r$null_q90^2), 0))
 
 MEASURED <- data.frame(
-  effect = c("AD, median protein", "AD, top tenth of proteins"),
-  delta = sqrt(pmax(c(ad$median_abs_d^2 - ad$null_median^2, ad$q90_abs_d^2 - ad$null_q90^2), 0)),
-  fc = c(ad$median_fold_change, ad$q90_fold_change),
+  effect = c("AD, median protein", "AD, top tenth of proteins",
+             "AD, median gene (RNA)", "AD, top tenth of genes (RNA)"),
+  assay = rep(c("Protein", "RNA"), each = 2),
+  quantile = rep(c("Median", "Top tenth"), 2),
+  delta = c(above_null(ad), above_null(ad_rna)),
+  fc = c(ad$median_fold_change, ad$q90_fold_change, ad_rna$median_fold_change, ad_rna$q90_fold_change),
   stringsAsFactors = FALSE
 )
 ICC_ORGANOID <- variance_tbl$value[variance_tbl$parameter == "line_icc" &
@@ -623,20 +628,24 @@ measured_grid <- expand.grid(icc = ICCS_H, n = N_GRID_H, e = seq_len(nrow(MEASUR
     effect = factor(MEASURED$effect[e], levels = MEASURED$effect),
     delta = MEASURED$delta[e],
     fc = MEASURED$fc[e],
+    assay = MEASURED$assay[e],
+    quantile = MEASURED$quantile[e],
     power = mapply(power_disease, n = n, k = K_REPS, icc = icc, delta = delta),
     icc_label = factor(ICC_LABELS_H[match(icc, ICCS_H)], levels = ICC_LABELS_H)
   )
 
-cat(sprintf("Human AD against control, %d against %d donors, %d proteins\n\n",
+cat(sprintf("Human AD against control, protein: %d against %d donors, %d proteins\n",
             ad$n_group1, ad$n_group0, ad$proteins))
-cat(sprintf("  %-26s %-6s %-6s %-24s %s  %s\n", "effect", "SD", "FC", "ICC",
+cat(sprintf("Human AD against control, RNA:     %d against %d donors, %d genes\n\n",
+            ad_rna$n_group1, ad_rna$n_group0, ad_rna$proteins))
+cat(sprintf("  %-30s %-6s %-6s %-24s %s  %s\n", "effect", "SD", "FC", "ICC",
             paste(sprintf("n=%-4d", c(3, 5, 10, 20, 50)), collapse = " "),
             "donors/group for 80%"))
 for (i in seq_len(nrow(MEASURED))) {
   for (ic in ICCS_H) {
     r <- measured_grid[measured_grid$e == i & measured_grid$icc == ic &
                          measured_grid$n %in% c(3, 5, 10, 20, 50), ]
-    cat(sprintf("  %-26s %-6.2f %-6.2f %-24s %s  %d\n", MEASURED$effect[i], MEASURED$delta[i],
+    cat(sprintf("  %-30s %-6.2f %-6.2f %-24s %s  %d\n", MEASURED$effect[i], MEASURED$delta[i],
                 MEASURED$fc[i], ICC_LABELS_H[match(ic, ICCS_H)],
                 paste(sprintf("%5.1f ", r$power * 100), collapse = " "),
                 donors_required(K_REPS, ic, MEASURED$delta[i])))
@@ -657,15 +666,15 @@ measured_exag <- do.call(rbind, lapply(seq_len(nrow(measured_mc_grid)), function
   )
 
 cat("\nAmong significant results: exaggeration and the fold change reported\n\n")
-cat(sprintf("  %-26s %-24s %-12s %8s %14s %14s\n",
+cat(sprintf("  %-30s %-24s %-12s %8s %14s %14s\n",
             "effect", "ICC", "donors/group", "power", "exaggeration", "reported FC"))
 for (i in seq_len(nrow(measured_exag))) {
   r <- measured_exag[i, ]
-  cat(sprintf("  %-26s %-24s %-12d %7.1f%% %13.2fx %14.2f\n",
+  cat(sprintf("  %-30s %-24s %-12d %7.1f%% %13.2fx %14.2f\n",
               r$effect, r$icc_label, r$n, r$power_mc * 100, r$exaggeration, r$fc_reported))
 }
 
-pD7 <- ggplot(measured_grid, aes(x = n, y = power, color = effect, group = effect)) +
+pD7 <- ggplot(measured_grid, aes(x = n, y = power, color = quantile, linetype = assay, group = effect)) +
   annotate("rect", xmin = 3, xmax = 5, ymin = 0, ymax = 1, fill = "grey50", alpha = 0.12) +
   geom_hline(yintercept = 0.80, linetype = "dashed", color = "grey50") +
   geom_line(linewidth = 1) +
@@ -678,7 +687,8 @@ pD7 <- ggplot(measured_grid, aes(x = n, y = power, color = effect, group = effec
     title = "Power at the effect sizes measured in human AD cortex",
     x = "Donors per group (log scale)",
     y = "Power",
-    color = NULL
+    color = NULL,
+    linetype = NULL
   ) +
   theme_pub
 

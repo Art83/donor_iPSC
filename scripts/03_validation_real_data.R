@@ -443,7 +443,7 @@ pD1 <- ggplot(full_icc_df, aes(x = icc)) +
   theme(plot.title = element_text(size = 14))
 
 
-tiff("pics/figD_emp_median.tiff", units = "in", res = 300, width = 6, height = 5)
+tiff("pics/figD_emp_median.tiff", units = "in", res = 300, width = 6, height = 5, compression = "lzw")
 print(pD1)
 dev.off()
 
@@ -529,7 +529,7 @@ pD2 <- ggplot(scatter_data %>% filter(n_sub %in% c(3, 5, 10)),
   theme(legend.position = "none")
 
 
-tiff("pics/figD_subsamples_new.tiff", units = "in", res = 300, width = 6, height = 5)
+tiff("pics/figD_subsamples_new.tiff", units = "in", res = 300, width = 6, height = 5, compression = "lzw")
 print(pD2)
 dev.off()
 
@@ -568,7 +568,7 @@ pD3 <- ggplot(median_data %>% filter(n_label != "n=50"), aes(x = median_icc, fil
         plot.title = element_text(size = 14))
 
 
-tiff("pics/figD_median_subsamples.tiff", units = "in", res = 300, width = 6, height = 5)
+tiff("pics/figD_median_subsamples.tiff", units = "in", res = 300, width = 6, height = 5, compression = "lzw")
 print(pD3)
 dev.off()
 
@@ -686,7 +686,7 @@ pD5 <- ggplot(batch_fig_data, aes(x = icc, weight = w)) +
   theme_pub +
   theme(plot.title = element_text(size = 14))
 
-tiff("pics/figD_shared_batch.tiff", units = "in", res = 300, width = 6, height = 6)
+tiff("pics/figD_shared_batch.tiff", units = "in", res = 300, width = 6, height = 6, compression = "lzw")
 print(pD5)
 dev.off()
 

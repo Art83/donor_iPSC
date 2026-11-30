@@ -281,16 +281,16 @@ footer { color: var(--ink-2); font-size: 0.85rem; border-top: 1px solid var(--li
 <text class="tagtext" x="1097" y="617.5" text-anchor="middle">C</text>
 <text class="t-title" x="1116" y="617.5">Below 1 SD</text>
 <text class="t-body" x="1086" y="644">Sporadic Alzheimer's</text>
-<text class="t-body" x="1086" y="662.5">disease sits at 0.35 SD for</text>
+<text class="t-body" x="1086" y="662.5">disease sits at 0.34 SD for</text>
 <text class="t-body" x="1086" y="681">the median protein and</text>
-<text class="t-body" x="1086" y="699.5">0.73 SD for the top tenth.</text>
-<text class="t-body" x="1086" y="725">These need 45 to 91 and</text>
+<text class="t-body" x="1086" y="699.5">0.75 SD for the top tenth.</text>
+<text class="t-body" x="1086" y="725">These need 46 to 93 and</text>
 <text class="t-body" x="1086" y="743.5">11 to 21 donors per group.</text>
 <text class="t-body" x="1086" y="769">Five donors give 9 to 13%</text>
-<text class="t-body" x="1086" y="787.5">and 24 to 42% power, and</text>
+<text class="t-body" x="1086" y="787.5">and 24 to 44% power, and</text>
 <text class="t-body" x="1086" y="806">a significant estimate</text>
 <text class="t-body" x="1086" y="824.5">overstates the effect 1.4</text>
-<text class="t-body" x="1086" y="843">to 3.3 times.</text>
+<text class="t-body" x="1086" y="843">to 3.4 times.</text>
 </a>
 <line class="band-rule" x1="16" y1="904" x2="1284" y2="904"/>
 <text class="band-title" x="16" y="927">In every design</text>
@@ -480,14 +480,16 @@ footer { color: var(--ink-2); font-size: 0.85rem; border-top: 1px solid var(--li
           </div>
           <div class="field">
             <label for="c-d">The same in SD</label>
-            <input type="number" id="c-d" min="0.001" step="0.01" value="0.7344">
+            <input type="number" id="c-d" min="0.001" step="0.01" value="0.7526">
           </div>
         </div>
         <div class="field">
           <span class="lab">Effects measured in Alzheimer's disease cortex</span>
           <div class="quick">
-            <button type="button" id="c-q-median">Median protein, 0.35 SD</button>
-            <button type="button" id="c-q-top">Top tenth, 0.73 SD</button>
+            <button type="button" id="c-q-median">Median protein, 0.34 SD</button>
+            <button type="button" id="c-q-top">Top tenth of proteins, 0.75 SD</button>
+            <button type="button" id="c-q-median-rna">Median gene, 0.21 SD</button>
+            <button type="button" id="c-q-top-rna">Top tenth of genes, 0.45 SD</button>
           </div>
           <small>These set the effect in SD. The fold change beside it is that effect on the scale of the selected assay.</small>
         </div>
@@ -923,6 +925,7 @@ const Calc = (function () {
 
   const BETWEEN = [
     { id: "organoid", label: "Cerebral organoids, protein (DIA)", source: "This study", lines: 5, sd: 0.469, icc: 0.6231, k: 6, note: "Within diagnosis, from five lines. The SD combines the between-line SD of 0.373 and the within-line SD of 0.284." },
+    { id: "organoid-rna", label: "Cerebral organoids, RNA-seq", source: "Zhao 2020", lines: 20, sd: 0.267, icc: null, k: 1, note: "One sample per line, so the ICC does not enter." },
     { id: "ipsc-prot", label: "iPSCs, protein (TMT)", source: "Mirauta 2020", lines: 151, sd: 0.236, icc: 0.1001, k: 6, note: "ICC within TMT batch." },
     { id: "ipsc-rna-m", label: "iPSCs, RNA-seq", source: "Mirauta 2020", lines: 151, sd: 0.216, icc: 0.3485, k: 6, note: "ICC within batch." },
     { id: "ipsc-rna-k", label: "iPSCs, RNA-seq", source: "Kilpinen 2017", lines: 129, sd: 0.404, icc: 0.1869, k: 6, note: "" },
@@ -932,7 +935,8 @@ const Calc = (function () {
     { id: "sensory", label: "Sensory neurons, RNA-seq", source: "Schwartzentruber 2018", lines: 102, sd: 0.547, icc: null, k: 6, note: "ICC not measured in this dataset. The value entered is kept." },
     { id: "ineuron", label: "iNeurons, protein (label-free)", source: "This study", lines: 40, sd: 0.453, icc: null, k: 1, note: "One sample per line, so the ICC does not enter." },
     { id: "iastro", label: "iAstrocytes, protein (TMT)", source: "This study", lines: 44, sd: 0.156, icc: null, k: 1, note: "One sample per line, so the ICC does not enter." },
-    { id: "cortex", label: "Human cortex, protein (TMT)", source: "AMP-AD Diverse Cohorts, frontal cortex", lines: 814, sd: 0.161, icc: null, k: 1, note: "One sample per donor, so the ICC does not enter." }
+    { id: "cortex", label: "Human cortex, protein (TMT)", source: "AMP-AD Diverse Cohorts, frontal cortex", lines: 814, sd: 0.161, icc: null, k: 1, note: "One sample per donor, so the ICC does not enter." },
+    { id: "cortex-rna", label: "Human cortex, RNA-seq", source: "AMP-AD Diverse Cohorts, frontal cortex", lines: 488, sd: 0.509, icc: null, k: 1, note: "One sample per donor, so the ICC does not enter. The SD is the residual of the AD contrast." }
   ];
   const WITHIN = [
     { id: "organoid", label: "Cerebral organoids, protein (DIA)", source: "This study", lines: 5, sd: 0.284 },
@@ -1157,8 +1161,9 @@ const Calc = (function () {
     });
   }
   $("c-preset").addEventListener("change", function () { betweenPreset(); updateBetween(); });
-  $("c-q-median").addEventListener("click", function () { linkC.state.anchor = "d"; set("c-d", 0.3475, 4); updateBetween(); });
-  $("c-q-top").addEventListener("click", function () { linkC.state.anchor = "d"; set("c-d", 0.7344, 4); updateBetween(); });
+  [["c-q-median", 0.3436], ["c-q-top", 0.7526], ["c-q-median-rna", 0.2130], ["c-q-top-rna", 0.4452]].forEach(function (q) {
+    $(q[0]).addEventListener("click", function () { linkC.state.anchor = "d"; set("c-d", q[1], 4); updateBetween(); });
+  });
 
   function custom(selectId, ids) {
     ids.forEach(function (id) {
@@ -1207,7 +1212,7 @@ const Calc = (function () {
 
   set("a-fc", 1.2, 2); set("b-fc", 1.22, 2);
   betweenPreset();
-  set("c-d", 0.7344, 4);
+  set("c-d", 0.7526, 4);
   updateWithin(); updatePaired(); updateBetween(); updatePilot();
   fromHash(false);
 })();

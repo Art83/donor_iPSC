@@ -1,5 +1,4 @@
 # ==============================================================================
-# 06_prep.R
 #
 # Builds the protein matrices for the human, iPSC, organoid and mouse systems
 # and saves them in one file, data/prep_systems.rds. Follwing scripts will read it.
@@ -32,6 +31,9 @@ MIN_FRAC_IN <- 0.80
 MIN_FRAC_ORG <- 0.50
 MIN_HCOP_SUPPORT <- 3
 ROSMAP_BANNER <- c("ROS", "MAP", "Banner")
+MIN_CPM <- 10
+DC_RNA_FILES <- c(Columbia = "Columbia_counts_filtered.csv", Mayo_Emory = "Mayo_Emory_counts_filtered.csv",
+                  MSSM = "MSSM_counts_filtered.csv", Rush = "Rush_counts_filtered_1_.csv")
 
 
 # ==============================================================================
@@ -273,6 +275,7 @@ dcb <- read_table(file.path(DATA_DC, "AMP-AD_DiverseCohorts_biospecimen_metadata
                   colClasses = "character", na.strings = c("", "NA"))
 dci <- read_table(file.path(DATA_DC, "AMP-AD_DiverseCohorts_individual_metadata.csv"),
                   colClasses = "character", na.strings = c("", "NA"))
+dcb_rna <- dcb[dcb$assay %in% "rnaSeq" & dcb$tissue %in% "dorsolateral prefrontal cortex", ]
 dcb <- dcb[!duplicated(dcb$specimenID), c("specimenID", "individualID", "tissue")]
 dca <- cbind(dca, dcb[match(dca$specimenID, dcb$specimenID), c("individualID", "tissue")])
 dca <- cbind(dca, dci[match(dca$individualID, dci$individualID), setdiff(names(dci), "individualID")])
@@ -304,6 +307,36 @@ load_dc <- function(file, tag) {
 cat("\nAMP-AD Diverse Cohorts\n")
 dc_fr <- load_dc("normAbundances_post-FP_frontal.csv", "frontal")
 dc_te <- load_dc("normAbundances_post-FP_temporal.csv", "temporal")
+
+clean_id <- function(x) toupper(gsub("[^A-Za-z0-9]", "", x))
+load_dc_rna <- function(file, tag) {
+  raw <- read_table(file.path(DATA_DC, file))
+  genes <- sub("\\..*$", "", as.character(raw[[1]]))
+  X <- as_matrix(raw[, -1], NULL)
+  hit <- match(clean_id(sub("^X(?=[0-9])", "", colnames(X), perl = TRUE)), clean_id(dcb_rna$specimenID))
+  X <- X[!duplicated(genes), !is.na(hit), drop = FALSE]
+  rownames(X) <- genes[!duplicated(genes)]
+  colnames(X) <- paste(tag, colnames(X), sep = ":")
+  list(counts = X, individualID = dcb_rna$individualID[hit[!is.na(hit)]])
+}
+dc_rna <- Map(load_dc_rna, DC_RNA_FILES, names(DC_RNA_FILES))
+rna_genes <- Reduce(intersect, lapply(dc_rna, function(x) rownames(x$counts)))
+rna_counts <- do.call(cbind, lapply(dc_rna, function(x) x$counts[rna_genes, , drop = FALSE]))
+rna_meta <- data.frame(individualID = unlist(lapply(dc_rna, `[[`, "individualID"), use.names = FALSE),
+                       site = rep(names(dc_rna), sapply(dc_rna, function(x) ncol(x$counts))),
+                       library = colSums(rna_counts), row.names = colnames(rna_counts),
+                       stringsAsFactors = FALSE)
+rna_first <- rownames(rna_meta)[order(-rna_meta$library)]
+rna_first <- rna_first[!duplicated(rna_meta[rna_first, "individualID"])]
+rna_meta <- rna_meta[rownames(rna_meta) %in% rna_first, ]
+rna_meta <- cbind(rna_meta, dci[match(rna_meta$individualID, dci$individualID),
+                                setdiff(names(dci), "individualID")])
+rna_meta$discovery <- !is.na(rna_meta$cohort) & rna_meta$cohort %in% ROSMAP_BANNER
+rna_counts <- rna_counts[, rownames(rna_meta)]
+rna_keep <- apply(t(t(rna_counts) / rna_meta$library) * 1e6, 1, median) >= MIN_CPM
+DC_RNA <- log2(t(t(rna_counts[rna_keep, ] + 0.5) / (rna_meta$library + 1)) * 1e6)
+cat(sprintf("  %-9s %5d genes x %4d donors, ROSMAP and Banner cohorts %d, independent %d\n",
+            "frontal RNA", nrow(DC_RNA), ncol(DC_RNA), sum(rna_meta$discovery), sum(!rna_meta$discovery)))
 
 
 # ==============================================================================
@@ -363,5 +396,6 @@ saveRDS(list(
   O1p = O1p, O1p_sym = O1p_sym, s1p = s1p, org_meta = org_meta,
   M_L2 = M_L2, M_L2_24 = M_L2_24, M_PG = M_PG, o2o = o2o, sym2up = sym2up,
   DC_FR = dc_fr$mat, DC_TE = dc_te$mat, dc_fr_meta = dc_fr$meta, dc_te_meta = dc_te$meta,
+  DC_RNA = DC_RNA, dc_rna_meta = rna_meta,
   samples = samples), CACHE)
 cat(sprintf("\nwrote %s\n", CACHE))

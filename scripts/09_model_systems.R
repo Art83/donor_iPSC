@@ -105,7 +105,7 @@ pM1 <- ggplot(sd_tbl, aes(x = system, y = value, ymin = lower, ymax = upper,
   ) +
   theme_pub
 
-tiff("pics/figM_variance.tiff", units = "in", res = 300, width = 10, height = 7)
+tiff("pics/figM_variance.tiff", units = "in", res = 300, width = 10, height = 7, compression = "lzw")
 print(pM1)
 dev.off()
 
@@ -226,7 +226,7 @@ pM2 <- ggplot(curve_grid, aes(x = fold_change, y = units_per_group, color = syst
   theme_pub +
   theme(legend.key.width = unit(1.6, "cm"))
 
-tiff("pics/figM_units_by_fold_change.tiff", units = "in", res = 300, width = 10, height = 7.5)
+tiff("pics/figM_units_by_fold_change.tiff", units = "in", res = 300, width = 10, height = 7.5, compression = "lzw")
 print(pM2)
 dev.off()
 
@@ -265,7 +265,7 @@ for (i in seq_len(nrow(contrasts))) {
 }
 cat("\n  Each pair is observed / shuffled labels\n")
 
-STATS <- c("Median protein", "Top tenth of proteins")
+STATS <- c("Median protein or gene", "Top tenth of proteins or genes")
 KINDS <- c("Observed", "Shuffled labels")
 
 pair_long <- function(obs_median, null_median, obs_q90, null_q90) {
@@ -337,7 +337,7 @@ pC3 <- ggplot(contrasts, aes(y = label)) +
 pC4 <- ggplot(contrasts, aes(x = 0, y = label, label = scales::comma(n_fdr05))) +
   geom_text(size = 4) +
   facet_grid(system ~ ., scales = "free_y", space = "free_y") +
-  labs(title = "FDR 5%", x = "proteins", y = NULL) +
+  labs(title = "FDR 5%", x = "proteins or genes", y = NULL) +
   theme_pub +
   theme(
     plot.title = element_text(face = "bold", size = 12),
@@ -351,13 +351,13 @@ pM3 <- pC1 + pC2 + pC3 + pC4 +
   plot_layout(widths = c(3, 3, 2.2, 0.8), guides = "collect") +
   plot_annotation(
     title = "What each contrast shows against shuffled labels",
-    caption = "Agreement is the correlation of protein effects with the human AD effect. The grey band spans 95% of shuffled-label correlations.",
+    caption = "Agreement is the correlation of effects with the human AD effect on the same platform, protein or RNA. The grey band spans 95% of shuffled-label correlations.",
     theme = theme(plot.title = element_text(face = "bold", size = 16),
                   plot.caption = element_text(size = 10, color = "grey40", hjust = 0))
   ) &
   theme(legend.position = "bottom")
 
-tiff("pics/figM_effects.tiff", units = "in", res = 300, width = 15, height = 8)
+tiff("pics/figM_effects.tiff", units = "in", res = 300, width = 15, height = 8, compression = "lzw")
 print(pM3)
 dev.off()
 

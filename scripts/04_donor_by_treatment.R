@@ -397,7 +397,7 @@ fig_sign_measured <- ggplot(measured_fig_data,
        x = "Number of donors (log scale)", y = "P(all donors have same sign)",
        colour = "Measured response\n(Alasoo 2018, macrophages)") +
   theme(legend.position = "right")
-tiff("pics/figI4_measured.tiff", units = "in", res = 300, width = 7.5, height = 5)
+tiff("pics/figI4_measured.tiff", units = "in", res = 300, width = 7.5, height = 5, compression = "lzw")
 print(fig_sign_measured)
 dev.off()
 

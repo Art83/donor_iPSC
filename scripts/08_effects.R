@@ -29,11 +29,13 @@
 set.seed(20261026)
 
 CACHE <- file.path("data", "prep_systems.rds")
+BU <- file.path("data", "Bu")
 TABLES <- "tables"
 
 N_PERM <- 200
 MAX_EXACT <- 2000
 MIN_PRESENT <- 1.0      # proteins complete in the samples of a contrast
+MIN_TPM <- 10
 Z <- qnorm(0.975) + qnorm(0.80)
 FC_CUTS <- c(1.1, 1.2, 1.5)
 
@@ -54,6 +56,10 @@ pinv <- function(A) {
 design <- function(x, cov) {
   X <- cbind(1, x)
   for (v in names(cov)) {
+    if (is.numeric(cov[[v]])) {
+      X <- cbind(X, cov[[v]])
+      next
+    }
     f <- factor(as.character(cov[[v]]))
     if (nlevels(f) > 1) X <- cbind(X, model.matrix(~f)[, -1, drop = FALSE])
   }
@@ -147,8 +153,10 @@ cat("CONTRASTS\n")
 fm <- P$dc_fr_meta[!P$dc_fr_meta$discovery, ]
 fm$ad <- c(AD = 1, Control = 0)[fm$ADoutcome]
 fm$e4 <- ifelse(is.na(fm$apoeGenotype), NA, as.numeric(grepl("4", fm$apoeGenotype)))
-C[[1]] <- contrast("human: AD vs control", "donor", P$DC_FR, fm, "ad", c("site", "sex"), "site")
-C[[2]] <- contrast("human: APOE4 carrier vs not", "donor", P$DC_FR, fm, "e4", c("site", "sex"), "site")
+fm$age <- suppressWarnings(as.numeric(sub("\\+$", "", fm$ageDeath)))
+fm$age[is.na(fm$age)] <- median(fm$age, na.rm = TRUE)
+C[[1]] <- contrast("human: AD vs control", "donor", P$DC_FR, fm, "ad", c("site", "sex", "age"), "site")
+C[[2]] <- contrast("human: APOE4 carrier vs not", "donor", P$DC_FR, fm, "e4", c("site", "sex", "age"), "site")
 HUMAN_AD <- C[[1]]$d
 
 # iAstrocyte donor attributes
@@ -193,6 +201,30 @@ for (m in list(list("FAD", 6), list("FAD", 12), list("NLGF", 18))) {
                                  "animal", P$M_PG, s, "tg", cov, "batch")
 }
 
+zx <- as.matrix(read.csv(file.path(BU, "ACOM_Gene_Count_CQN_log2RPKM_converted.csv"),
+                         row.names = 1, check.names = FALSE))
+zs <- merge(read.csv(file.path(BU, "ACOM-biospecimen metadata.csv"), stringsAsFactors = FALSE),
+            read.csv(file.path(BU, "ACOM-Individual metadata.csv"), stringsAsFactors = FALSE),
+            by = "individualID")
+zs <- zs[match(sub("^.*_", "", colnames(zx)), sub("^.*_", "", zs$specimenID)), ]
+stopifnot(!anyNA(zs$individualID), !duplicated(zs$individualID))
+rownames(zs) <- colnames(zx)
+zs$ad <- as.numeric(zs$diagnosis == "Alzheimer Disease")
+zs$e4 <- as.numeric(zs$apoeGenotype == 44)
+zs$age <- as.numeric(zs$samplingAge)
+zx <- zx[apply(sweep(2^zx, 2, colSums(2^zx), "/") * 1e6, 1, median) >= MIN_TPM, ]
+C[[length(C) + 1]] <- contrast("organoid: AD vs control, RNA (Zhao)", "donor line", zx, zs,
+                               "ad", c("e4", "sex", "age"), "e4")
+C[[length(C) + 1]] <- contrast("organoid: APOE4 vs APOE3, RNA (Zhao)", "donor line", zx, zs,
+                               "e4", c("ad", "sex", "age"), "ad")
+
+rn <- P$dc_rna_meta[!P$dc_rna_meta$discovery, ]
+rn$ad <- c(AD = 1, Control = 0)[rn$ADoutcome]
+rn$age <- suppressWarnings(as.numeric(sub("\\+$", "", rn$ageDeath)))
+rn$age[is.na(rn$age)] <- median(rn$age, na.rm = TRUE)
+C[[length(C) + 1]] <- contrast("human: AD vs control, RNA", "donor", P$DC_RNA, rn, "ad", c("site", "sex", "age"), "site")
+HUMAN_AD_RNA <- C[[length(C)]]$d
+
 
 # ==============================================================================
 # Summary
@@ -217,10 +249,11 @@ summarise <- function(c) {
 
   rho <- rho_null95 <- p_conc <- p_min <- NA
   if (!startsWith(c$name, "human")) {
-    j <- intersect(names(c$d), names(HUMAN_AD))
+    ref <- if (grepl("RNA", c$name)) HUMAN_AD_RNA else HUMAN_AD
+    j <- intersect(names(c$d), names(ref))
     if (length(j) >= 100) {
-      rho <- cor(c$d[j], HUMAN_AD[j], method = "spearman")
-      r_null <- as.vector(cor(c$null_d[j, , drop = FALSE], HUMAN_AD[j], method = "spearman"))
+      rho <- cor(c$d[j], ref[j], method = "spearman")
+      r_null <- as.vector(cor(c$null_d[j, , drop = FALSE], ref[j], method = "spearman"))
       k <- sum(abs(r_null) >= abs(rho) - 1e-12)
       n <- length(r_null)
       # under an exact null the observed labelling is one of those enumerated

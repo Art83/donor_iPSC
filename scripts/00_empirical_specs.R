@@ -27,6 +27,7 @@
 #
 # PART B  SD of log2 abundance across lines, one line per donor  -> script 05
 #         The six datasets above and below. Turns a fold change into SD units.
+#         Zhao et al. 2020          Cerebral organoids in AD space
 #
 # PART C  Donor-by-treatment interaction in differentiated cells -> script 04
 #         Alasoo et al. 2018   iPSC macrophages, 84 donors, naive / IFNg /
@@ -598,6 +599,27 @@ cat(sprintf("%d individuals, %d with doses %s, %d expressed genes\n",
 
 
 # ==============================================================================
+# Load: Zhao et al. 2020. Cerebral organoids
+# ==============================================================================
+cat("\n=== Zhao et al. 2020 ===\n")
+zh_dir <- file.path(DATA_DIR, "Bu")
+zh_log2 <- as.matrix(read.csv(file.path(zh_dir, "ACOM_Gene_Count_CQN_log2RPKM_converted.csv"),
+                              row.names = 1, check.names = FALSE))
+zh_meta <- merge(read.csv(file.path(zh_dir, "ACOM-biospecimen metadata.csv"), stringsAsFactors = FALSE),
+                 read.csv(file.path(zh_dir, "ACOM-Individual metadata.csv"), stringsAsFactors = FALSE),
+                 by = "individualID")
+zh_meta <- zh_meta[match(sub("^.*_", "", colnames(zh_log2)), sub("^.*_", "", zh_meta$specimenID)), ]
+stopifnot(!anyNA(zh_meta$individualID), !duplicated(zh_meta$individualID))
+zh_tpm <- sweep(2^zh_log2, 2, colSums(2^zh_log2), "/") * 1e6
+zh_log2 <- zh_log2[apply(zh_tpm, 1, median) >= MIN_EXPR, ]
+zh_group <- paste(zh_meta$diagnosis, zh_meta$apoeGenotype)
+zh_within <- (zh_log2 - t(apply(zh_log2, 1, function(v) ave(v, zh_group)))) *
+  sqrt((ncol(zh_log2) - 1) / (ncol(zh_log2) - length(unique(zh_group))))
+cat(sprintf("%d lines with one sample each, %d groups of diagnosis by APOE, %d expressed genes\n",
+            ncol(zh_log2), length(unique(zh_group)), nrow(zh_log2)))
+
+
+# ==============================================================================
 # PART A: donor ICC in iPSCs
 # ==============================================================================
 
@@ -643,6 +665,7 @@ cat("\n\n################ PART B: SD across lines, one line per donor ##########
 sn_log2 <- atlas_log2(atlas_one_per_donor(sn_tpm))
 ip_log2 <- atlas_log2(atlas_one_per_donor(ip_tpm))
 shared <- intersect(rownames(sn_log2), rownames(ip_log2))
+zh_shared <- intersect(rownames(zh_within), rownames(ip_log2))
 
 line_sd <- rbind(
   # The log base of the Mirauta RNA matrix is not stated. Against Kilpinen
@@ -663,7 +686,12 @@ line_sd <- rbind(
   line_sd_row("Schwartzentruber 2018", "sensory neurons, genes shared with iPSCs",
               "RNA-seq", "log2 TPM", sn_log2[shared, ]),
   line_sd_row("Kilpinen 2017", "iPSCs, genes shared with sensory neurons",
-              "RNA-seq", "log2 TPM", ip_log2[shared, ])
+              "RNA-seq", "log2 TPM", ip_log2[shared, ]),
+  line_sd_row("Zhao 2020", "cerebral organoids", "RNA-seq", "log2 RPKM (cqn)", zh_within),
+  line_sd_row("Zhao 2020", "cerebral organoids, genes shared with iPSCs",
+              "RNA-seq", "log2 RPKM (cqn)", zh_within[zh_shared, ]),
+  line_sd_row("Kilpinen 2017", "iPSCs, genes shared with cerebral organoids",
+              "RNA-seq", "log2 TPM", ip_log2[zh_shared, ])
 )
 rownames(line_sd) <- NULL
 print(line_sd[, 1:9], digits = 3, row.names = FALSE)

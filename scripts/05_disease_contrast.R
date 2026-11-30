@@ -52,7 +52,7 @@ library(scales)
 set.seed(42)
 
 # Same grids as script 01
-TRUE_ICCS <- c(0.05, 0.10, 0.20, 0.30, 0.50)
+TRUE_ICCS <- c(0.10, 0.20, 0.35, 0.50, 0.65)
 N_PER_GROUP <- c(2, 3, 5, 10, 20, 50)
 K_REPS <- 6
 TOTAL_SD <- 1
@@ -70,8 +70,8 @@ palette_n <- c(
 )
 
 palette_icc <- c(
-  "5%" = "#BFDBFE", "10%" = "#93C5FD", "20%" = "#3B82F6",
-  "30%" = "#1D4ED8", "50%" = "#1E3A5F"
+  "10%" = "#BFDBFE", "20%" = "#93C5FD", "35%" = "#3B82F6",
+  "50%" = "#1D4ED8", "65%" = "#1E3A5F"
 )
 
 # One hue, light to dark, for the ordered effect sizes

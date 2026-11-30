@@ -300,7 +300,7 @@ fig_main <- ggplot(summary_tbl,
        x = "Number of donors (a)", y = "Power",
        colour = expression(sigma[int]), linetype = expression(beta))
 
-tiff("pics/figI1.tiff", units = "in", res = 300, width = 6, height = 5)
+tiff("pics/figI1.tiff", units = "in", res = 300, width = 6, height = 5,compression = "lzw")
 print(fig_main)
 dev.off()
 
@@ -317,7 +317,7 @@ fig_het <- summary_tbl %>%
        x = "Number of donors (a)", y = "Power (F)",
        colour = expression(sigma[int]), linetype = expression(beta))
 
-tiff("pics/figI2.tiff", units = "in", res = 300, width = 6, height = 5)
+tiff("pics/figI2.tiff", units = "in", res = 300, width = 6, height = 5,compression = "lzw")
 print(fig_het)
 dev.off()
 
@@ -334,7 +334,7 @@ fig_zero <- summary_tbl %>%
        colour = expression(sigma[int]), linetype = expression(beta))
 
 
-tiff("pics/figI3.tiff", units = "in", res = 300, width = 6, height = 5)
+tiff("pics/figI3.tiff", units = "in", res = 300, width = 6, height = 5,compression = "lzw")
 print(fig_zero)
 dev.off()
 
@@ -348,7 +348,7 @@ fig_sign <- summary_tbl %>%
   labs(title = "Probability all sampled donors respond in the same direction",
        x = "Number of donors (a)", y = "P(all a donors same sign)",
        colour = expression(sigma[int]), linetype = expression(beta))
-tiff("pics/figI4.tiff", units = "in", res = 300, width = 6, height = 5)
+tiff("pics/figI4.tiff", units = "in", res = 300, width = 6, height = 5,compression = "lzw")
 print(fig_sign)
 dev.off()
 
@@ -375,7 +375,7 @@ fig_sign_new <- ggplot(sign_fig_data,
        x = "Number of donors (log scale)", y = "P(all donors have same sign)",
        colour = "Donors truly responding\nin the opposite direction") +
   theme(legend.position = "right")
-tiff("pics/figI4_new.tiff", units = "in", res = 300, width = 6, height = 5)
+tiff("pics/figI4_new.tiff", units = "in", res = 300, width = 6, height = 5, compression = "lzw")
 print(fig_sign_new)
 dev.off()
 

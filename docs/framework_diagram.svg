@@ -1,0 +1,212 @@
+<svg class="route" font-family="Segoe UI, Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1118.5" role="img" aria-labelledby="route-title route-desc" xmlns:c2pa="http://c2pa.org/manifest">
+<title id="route-title">Route from the research question to a design</title>
+<desc id="route-desc">A decision tree. Start from the effect size measured in people. If the factor can be applied to a line, compare within one line for a claim about one genetic background, or pair the comparison across donors for a claim about people in general. If the factor belongs to the donor and the causal variant is known, edit it into several lines and pair across donors. If the variant is unknown, the number of donors per group follows from the effect size in SDs across lines.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>
+.node { stroke-width: 1.5; }
+.node-start { fill: #16212b; stroke: #16212b; }
+.node-question { fill: #ffffff; stroke: #0d6a6a; stroke-width: 2; }
+.node-leaf { fill: #dceeec; stroke: #0d6a6a; }
+.node-caution { fill: #fbecd0; stroke: #8f5200; }
+.node-rule { fill: none; stroke: none; }
+.tag-leaf { fill: #0d6a6a; }
+.tag-caution { fill: #8f5200; }
+.tagtext { fill: #ffffff; font-size: 12.5px; font-weight: 700; }
+.t-title { fill: #16212b; font-size: 15px; font-weight: 650; }
+.t-body { fill: #16212b; font-size: 13.5px; }
+.node-start ~ .t-title, .node-start ~ .t-body { fill: #f2f5f7; }
+.node-rule ~ .t-body { fill: #4b5a68; }
+.edge { fill: none; stroke: #4b5a68; stroke-width: 1.6; }
+.edge-dashed { stroke-dasharray: 6 5; stroke: #8f5200; }
+.arrowhead { fill: #4b5a68; }
+.arrowhead-dashed { fill: #8f5200; }
+.edge-label { fill: #16212b; font-size: 12.5px; font-weight: 600; }
+.edge-label-bg { fill: #ffffff; }
+.band-rule { stroke: #cdd5dc; stroke-width: 1.5; }
+.band-title { fill: #4b5a68; font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.leaf-link { cursor: pointer; }
+.leaf-link:hover .node, .leaf-link:focus-visible .node { stroke-width: 3; }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker><marker id="arrowd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead arrowhead-dashed" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<path class="edge" d="M650,121.5 V148.5" marker-end="url(#arrow)"/>
+<path class="edge" d="M520,244.5 V270.5 H290 V295.5" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="301" y="261.5" width="34.9375" height="17"/>
+<text class="edge-label" x="306" y="274.5" text-anchor="start">Yes</text>
+<path class="edge" d="M780,244.5 V270.5 H950 V295.5" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="761.5625000000001" y="261.5" width="177.43749999999991" height="17"/>
+<text class="edge-label" x="934" y="274.5" text-anchor="end">No, it belongs to the donor</text>
+<path class="edge" d="M180,366.5 V392.5 H154 V448.5" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="119" y="400.5" width="112.88499999999999" height="17"/>
+<text class="edge-label" x="124" y="413.5" text-anchor="start">One background</text>
+<path class="edge" d="M390,366.5 V448.5" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="397" y="400.5" width="120.57999999999998" height="17"/>
+<text class="edge-label" x="402" y="413.5" text-anchor="start">People in general</text>
+<path class="edge" d="M820,391.5 V417.5 H542 V448.5" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="604.5862500000001" y="395.5" width="192.82749999999984" height="17"/>
+<text class="edge-label" x="701" y="408.5" text-anchor="middle">Yes, edit it into several lines</text>
+<path class="edge" d="M950,391.5 V448.5" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="957" y="412.5" width="27.2425" height="17"/>
+<text class="edge-label" x="962" y="425.5" text-anchor="start">No</text>
+<path class="edge" d="M780,544.5 V564.5 H738 V583.5" marker-end="url(#arrow)"/>
+<path class="edge" d="M956,544.5 V583.5" marker-end="url(#arrow)"/>
+<path class="edge" d="M1120,544.5 V564.5 H1178 V583.5" marker-end="url(#arrow)"/>
+<path class="edge edge-dashed" d="M1284,630.5 H1294 V200 H898" marker-end="url(#arrowd)"/>
+<rect class="edge-label-bg" x="915" y="160" width="191.9724999999999" height="17"/>
+<text class="edge-label" x="920" y="173" text-anchor="start">Find the target in the cohort,</text>
+<rect class="edge-label-bg" x="915" y="176" width="219.7599999999999" height="17"/>
+<text class="edge-label" x="920" y="189" text-anchor="start">then return with a factor to apply</text>
+<g>
+<rect class="node node-start" x="330" y="14" width="640" height="107.5" rx="6"/>
+<text class="t-title" x="344" y="41">Start from the effect measured in people</text>
+<text class="t-body" x="344" y="67.5">In Alzheimer's disease against control cortex the median protein differs 1.03-fold, the</text>
+<text class="t-body" x="344" y="86">top tenth differ by 1.10-fold or more and 1.7% exceed 1.2-fold. Plan for an effect of this</text>
+<text class="t-body" x="344" y="104.5">size unless your own data show a larger one.</text>
+</g>
+<g>
+<rect class="node node-question" x="410" y="155.5" width="480" height="89" rx="22"/>
+<text class="t-title" x="424" y="182.5">Can the factor be applied to a line?</text>
+<text class="t-body" x="424" y="209">A drug, an edit, an exposure, a knock-down or time in culture</text>
+<text class="t-body" x="424" y="227.5">can. A diagnosis cannot.</text>
+</g>
+<g>
+<rect class="node node-question" x="70" y="302.5" width="440" height="64" rx="22"/>
+<text class="t-title" x="84" y="329.5">Is the claim about one genetic background or about</text>
+<text class="t-title" x="84" y="349.5">people in general?</text>
+</g>
+<g>
+<rect class="node node-question" x="730" y="302.5" width="440" height="89" rx="22"/>
+<text class="t-title" x="744" y="329.5">Is the causal variant known?</text>
+<text class="t-body" x="744" y="356">Sporadic disease and polygenic risk leave no variant to</text>
+<text class="t-body" x="744" y="374.5">edit, so an isogenic pair cannot be made.</text>
+</g>
+<g>
+<rect class="node node-leaf" x="16" y="455.5" width="276" height="269.5" rx="6"/>
+<rect class="tag tag-leaf" x="30" y="467.5" width="22" height="20" rx="4"/>
+<text class="tagtext" x="41" y="482.5" text-anchor="middle">A</text>
+<text class="t-title" x="60" y="482.5">Within one line</text>
+<text class="t-body" x="30" y="509">The unit is the organoid or the</text>
+<text class="t-body" x="30" y="527.5">differentiation.</text>
+<text class="t-body" x="30" y="553">Organoid protein varies within a</text>
+<text class="t-body" x="30" y="571.5">line with an SD of 0.28 log2. Ten</text>
+<text class="t-body" x="30" y="590">organoids per arm detect a</text>
+<text class="t-body" x="30" y="608.5">1.30-fold change and twenty detect</text>
+<text class="t-body" x="30" y="627">1.20-fold.</text>
+<text class="t-body" x="30" y="652.5">The result holds for that genome.</text>
+<text class="t-body" x="30" y="671">An edited line needs at least two</text>
+<text class="t-body" x="30" y="689.5">independent clones. An inbred</text>
+<text class="t-body" x="30" y="708">mouse cohort is this design.</text>
+</g>
+<g>
+<rect class="node node-leaf" x="312" y="455.5" width="290" height="269.5" rx="6"/>
+<rect class="tag tag-leaf" x="326" y="467.5" width="22" height="20" rx="4"/>
+<text class="tagtext" x="337" y="482.5" text-anchor="middle">B</text>
+<text class="t-title" x="356" y="482.5">Paired across donors</text>
+<text class="t-body" x="326" y="509">Every line receives both arms. The</text>
+<text class="t-body" x="326" y="527.5">mean effect is tested against the</text>
+<text class="t-body" x="326" y="546">variation in response between</text>
+<text class="t-body" x="326" y="564.5">donors.</text>
+<text class="t-body" x="326" y="590">Eight donors give 57 to 81% power at</text>
+<text class="t-body" x="326" y="608.5">1.22-fold and 89 to 99% at 1.34-fold.</text>
+<text class="t-body" x="326" y="634">Report the mean and its spread.</text>
+<text class="t-body" x="326" y="652.5">Agreement of three lines shows at</text>
+<text class="t-body" x="326" y="671">95% confidence that at least 37% of</text>
+<text class="t-body" x="326" y="689.5">people respond that way. Five lines</text>
+<text class="t-body" x="326" y="708">show 55% and fourteen show 80%.</text>
+</g>
+<g>
+<rect class="node node-question" x="720" y="455.5" width="460" height="89" rx="22"/>
+<text class="t-title" x="734" y="482.5">How large is the effect in SDs across lines?</text>
+<text class="t-body" x="734" y="509">One SD is the spread of a single sample across unrelated</text>
+<text class="t-body" x="734" y="527.5">lines.</text>
+</g>
+<g>
+<rect class="node node-leaf" x="636" y="590.5" width="204" height="214" rx="6"/>
+<rect class="tag tag-leaf" x="650" y="602.5" width="22" height="20" rx="4"/>
+<text class="tagtext" x="661" y="617.5" text-anchor="middle">C</text>
+<text class="t-title" x="680" y="617.5">2 SD or more</text>
+<text class="t-body" x="650" y="644">Three to five donors per</text>
+<text class="t-body" x="650" y="662.5">group reach 80% power.</text>
+<text class="t-body" x="650" y="688">With five, a significant</text>
+<text class="t-body" x="650" y="706.5">estimate sits within 3%</text>
+<text class="t-body" x="650" y="725">of the true effect.</text>
+<text class="t-body" x="650" y="750.5">Use it when earlier data</text>
+<text class="t-body" x="650" y="769">show an effect this</text>
+<text class="t-body" x="650" y="787.5">large.</text>
+</g>
+<g>
+<rect class="node node-leaf" x="854" y="590.5" width="204" height="188.5" rx="6"/>
+<rect class="tag tag-leaf" x="868" y="602.5" width="22" height="20" rx="4"/>
+<text class="tagtext" x="879" y="617.5" text-anchor="middle">C</text>
+<text class="t-title" x="898" y="617.5">1 to 1.5 SD</text>
+<text class="t-body" x="868" y="644">Four to thirteen donors</text>
+<text class="t-body" x="868" y="662.5">per group reach 80%</text>
+<text class="t-body" x="868" y="681">power.</text>
+<text class="t-body" x="868" y="706.5">Five give 38 to 95%</text>
+<text class="t-body" x="868" y="725">power, and a significant</text>
+<text class="t-body" x="868" y="743.5">estimate overstates the</text>
+<text class="t-body" x="868" y="762">effect by up to 1.4 times.</text>
+</g>
+<g>
+<rect class="node node-caution" x="1072" y="590.5" width="212" height="269.5" rx="6"/>
+<rect class="tag tag-caution" x="1086" y="602.5" width="22" height="20" rx="4"/>
+<text class="tagtext" x="1097" y="617.5" text-anchor="middle">C</text>
+<text class="t-title" x="1116" y="617.5">Below 1 SD</text>
+<text class="t-body" x="1086" y="644">Sporadic Alzheimer's</text>
+<text class="t-body" x="1086" y="662.5">disease sits at 0.35 SD for</text>
+<text class="t-body" x="1086" y="681">the median protein and</text>
+<text class="t-body" x="1086" y="699.5">0.73 SD for the top tenth.</text>
+<text class="t-body" x="1086" y="725">These need 45 to 91 and</text>
+<text class="t-body" x="1086" y="743.5">11 to 21 donors per group.</text>
+<text class="t-body" x="1086" y="769">Five donors give 9 to 13%</text>
+<text class="t-body" x="1086" y="787.5">and 24 to 42% power, and</text>
+<text class="t-body" x="1086" y="806">a significant estimate</text>
+<text class="t-body" x="1086" y="824.5">overstates the effect 1.4</text>
+<text class="t-body" x="1086" y="843">to 3.3 times.</text>
+</g>
+<line class="band-rule" x1="16" y1="904" x2="1284" y2="904"/>
+<text class="band-title" x="16" y="927">In every design</text>
+<g>
+<rect class="node node-rule" x="16" y="938" width="244" height="164.5" rx="6"/>
+<text class="t-title" x="30" y="965">The line is the unit</text>
+<text class="t-body" x="30" y="1011.5">Organoids analysed as</text>
+<text class="t-body" x="30" y="1030">independent samples give 11</text>
+<text class="t-body" x="30" y="1048.5">to 54% false positives at a</text>
+<text class="t-body" x="30" y="1067">nominal 5%.</text>
+</g>
+<g>
+<rect class="node node-rule" x="272" y="938" width="244" height="164.5" rx="6"/>
+<text class="t-title" x="286" y="965">Replicates run out</text>
+<text class="t-body" x="286" y="1011.5">Six organoids from a line are</text>
+<text class="t-body" x="286" y="1030">worth 1.4 to 3 independent</text>
+<text class="t-body" x="286" y="1048.5">observations, and no number is</text>
+<text class="t-body" x="286" y="1067">worth more than 1/ICC.</text>
+</g>
+<g>
+<rect class="node node-rule" x="528" y="938" width="244" height="164.5" rx="6"/>
+<text class="t-title" x="542" y="965">State what the design can</text>
+<text class="t-title" x="542" y="985">detect</text>
+<text class="t-body" x="542" y="1011.5">Give the smallest effect</text>
+<text class="t-body" x="542" y="1030">detected with 80% power</text>
+<text class="t-body" x="542" y="1048.5">before reading a hit or a null.</text>
+</g>
+<g>
+<rect class="node node-rule" x="784" y="938" width="244" height="164.5" rx="6"/>
+<text class="t-title" x="798" y="965">Significant effects are</text>
+<text class="t-title" x="798" y="985">overstated</text>
+<text class="t-body" x="798" y="1011.5">When power is low, the</text>
+<text class="t-body" x="798" y="1030">estimates that reach</text>
+<text class="t-body" x="798" y="1048.5">significance are the large</text>
+<text class="t-body" x="798" y="1067">ones. Report how far they are</text>
+<text class="t-body" x="798" y="1085.5">expected to overstate.</text>
+</g>
+<g>
+<rect class="node node-rule" x="1040" y="938" width="244" height="164.5" rx="6"/>
+<text class="t-title" x="1054" y="965">Donor variance needs</text>
+<text class="t-title" x="1054" y="985">many lines</text>
+<text class="t-body" x="1054" y="1011.5">At a true ICC of 20% the</text>
+<text class="t-body" x="1054" y="1030">estimate from three lines falls</text>
+<text class="t-body" x="1054" y="1048.5">anywhere between 0 and 65%,</text>
+<text class="t-body" x="1054" y="1067">and a third of estimates are</text>
+<text class="t-body" x="1054" y="1085.5">exactly zero.</text>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyYTVkNTg3Yi1kNjY1LTRkM2ItODU0ZC00YzE5NTliMTI0ZDYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGSBB3uCYIbhRfhIkK8yVzsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5YmQ4MDdlYS03YTZiLTRmYWUtYTkwMi05YzMxYTNlZTEwMTBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNob/6T5h4Atyw3wwxM65sTzAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggzkzkeVyih7f2sRO4zBjByiXWQZNVNQPn9knsS2hIEB2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPxEmtrJzxHla7rlj2fmSP8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILEAThRqj8D32HQmrWxu0g5ga2XPyWTWl2dx0DNRUEcTZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTe5Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjJhNWQ1ODdiLWQ2NjUtNGQzYi04NTRkLTRjMTk1OWIxMjRkNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmNjMDllNWZlLTFkYmEtNDQ3Zi04M2EyLTc5MGMwM2JiYTMyNHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDOTOR5XKKHt/axE7jMGMHKJdZBk1U1A+f2SexLaEgQHaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggG/kUBn/MWxnTkN3/LFX1mdaVZBRuZBDIp29W51tWsACiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg/ADgXC1VZo8Ms+it+QJPDmj3KKnPvb9/k47qelvhfRB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCWzu+8DLYculOriI/vkKUwssB4eop1/i9Ik9xrlF5U6Celu6PQiu3/tDtC8FXyhjG6ZWb5qADhzSHZks6KFzZk=</c2pa:manifest></metadata></svg>

@@ -56,7 +56,7 @@ cat("=== PART A: Design Effect ===\n\n")
 # Parameter grid
 n_donors_vec <- c(1, 2, 3, 5, 10)
 m_per_donor  <- c(3, 6, 10, 20, 50, 100)
-icc_vec      <- c(0.05, 0.10, 0.20, 0.30, 0.50)
+icc_vec      <- c(0.10, 0.20, 0.35, 0.50, 0.65)
 
 # Compute design effect table
 deff_data <- expand.grid(
@@ -83,10 +83,10 @@ cat(paste(rep("-", 75), collapse = ""), "\n")
 
 examples <- deff_data %>%
   filter(
-    (n_donors == 3 & m %in% c(6, 20, 50) & icc %in% c(0.10, 0.20, 0.30)) |
-    (n_donors == 1 & m %in% c(50, 100) & icc %in% c(0.20, 0.30)) |
-    (n_donors == 5 & m %in% c(10, 50) & icc %in% c(0.20, 0.30)) |
-    (n_donors == 10 & m %in% c(10, 50) & icc %in% c(0.20, 0.30))
+    (n_donors == 3 & m %in% c(6, 20, 50) & icc %in% c(0.10, 0.20, 0.35)) |
+    (n_donors == 1 & m %in% c(50, 100) & icc %in% c(0.20, 0.35)) |
+    (n_donors == 5 & m %in% c(10, 50) & icc %in% c(0.20, 0.35)) |
+    (n_donors == 10 & m %in% c(10, 50) & icc %in% c(0.20, 0.35))
   ) %>%
   arrange(n_donors, m, icc)
 
@@ -177,8 +177,9 @@ pA <- pA1 + pA2 +
     theme = theme(plot.title = element_text(face = "bold", size = 17))
   )
 
-ggsave("figA_design_effect.pdf", pA, width = 16, height = 8, dpi = 300)
-ggsave("figA_design_effect.png", pA, width = 16, height = 8, dpi = 300)
+tiff("pics/figA_design_effect.tiff", units = "in", res = 300, width = 16, height = 8, compression = "lzw")
+print(pA)
+dev.off()
 
 
 
@@ -249,8 +250,9 @@ pA3 <- ggplot(fpr_data, aes(x = p_value, fill = method)) +
   theme_pub +
   theme(legend.position = "none")
 
-ggsave("figA3_anticonservative_p.pdf", pA3, width = 12, height = 5, dpi = 300)
-ggsave("figA3_anticonservative_p.png", pA3, width = 12, height = 5, dpi = 300)
+tiff("pics/figA3_anticonservative_p.tiff", units = "in", res = 300, width = 12, height = 5, compression = "lzw")
+print(pA3)
+dev.off()
 
 
 # Print the false positive rate table
@@ -260,7 +262,7 @@ cat(paste(rep("-", 65), collapse = ""), "\n")
 
 for (nd in c(2, 3, 5, 10)) {
   for (mp in c(10, 20, 50)) {
-    for (ic in c(0.10, 0.20, 0.30)) {
+    for (ic in c(0.10, 0.20, 0.35)) {
       ds <- sqrt(ic / (1 - ic))
       np <- numeric(2000)
       for (s in 1:2000) {
@@ -395,7 +397,7 @@ pB1 <- ggplot(capture_long, aes(x = n, y = fraction, color = category)) +
   )
 
 
-tiff("../pics/fig_genetic_background.tiff", units = "in", res = 300, width = 7, height = 5)
+tiff("pics/fig_genetic_background.tiff", units = "in", res = 300, width = 7, height = 5, compression = "lzw")
 print(pB1)
 dev.off()
 
@@ -436,8 +438,9 @@ pB <- pB1 / pB2 +
     theme = theme(plot.title = element_text(face = "bold", size = 17))
   )
 
-ggsave("figB_popgen_capture.pdf", pB, width = 11, height = 12, dpi = 300)
-ggsave("figB_popgen_capture.png", pB, width = 11, height = 12, dpi = 300)
+tiff("pics/figB_popgen_capture.tiff", units = "in", res = 300, width = 11, height = 12, compression = "lzw")
+print(pB)
+dev.off()
 
 cat("\nFigure B saved.\n")
 
@@ -545,7 +548,7 @@ pB3 <- ggplot(modifier_long, aes(x = n, y = prob, color = maf_label,
   theme_pub
 
 
-tiff("pics/figB3.tiff", units = "in", res = 300, width = 7.5, height = 5)
+tiff("pics/figB3.tiff", units = "in", res = 300, width = 7.5, height = 5, compression = "lzw")
 print(pB3)
 dev.off()
 
@@ -605,7 +608,7 @@ exact_icc_ci <- function(a, k, true_icc, alpha = 0.05) {
 ci_data <- data.frame()
 for (a in c(2, 3, 5, 10, 20, 50, 100)) {
   for (k in c(6)) {
-    for (icc in c(0.05, 0.10, 0.20, 0.30, 0.50)) {
+    for (icc in icc_vec) {
       res <- exact_icc_ci(a, k, icc)
       ci_data <- rbind(ci_data, data.frame(
         n_donors  = a,
@@ -639,15 +642,15 @@ for (i in 1:nrow(ci_data)) {
 ci_plot_data <- ci_data %>%
   mutate(
     icc_label = factor(paste0(true_icc * 100, "%"),
-                       levels = paste0(c(5, 10, 20, 30, 50), "%"))
+                       levels = paste0(icc_vec * 100, "%"))
   )
 
 palette_icc <- c(
-  "5%" = "#BFDBFE",
-  "10%" = "#93C5FD",
-  "20%" = "#3B82F6",
-  "30%" = "#1D4ED8",
-  "50%" = "#1E3A5F"
+  "10%" = "#BFDBFE",
+  "20%" = "#93C5FD",
+  "35%" = "#3B82F6",
+  "50%" = "#1D4ED8",
+  "65%" = "#1E3A5F"
 )
 
 pC1 <- ggplot(ci_plot_data, aes(x = n_donors, y = ci_width,
@@ -677,7 +680,7 @@ pC1 <- ggplot(ci_plot_data, aes(x = n_donors, y = ci_width,
   )
 
 
-tiff("../pics/figC_CIs_1.tiff", units = "in", res = 300, width = 6, height = 5)
+tiff("pics/figC_CIs_1.tiff", units = "in", res = 300, width = 6, height = 5, compression = "lzw")
 print(pC1)
 dev.off()
 
@@ -707,7 +710,7 @@ pC2 <- ggplot(ci_plot_data %>% filter(true_icc == 0.20),
   theme_pub
 
 
-tiff("../pics/figC_CIs_2.tiff", units = "in", res = 300, width = 6, height = 5)
+tiff("pics/figC_CIs_2.tiff", units = "in", res = 300, width = 6, height = 5, compression = "lzw")
 print(pC2)
 dev.off()
 
@@ -725,8 +728,9 @@ pC <- pC1 / pC2 +
     )
   )
 
-ggsave("figC_exact_ci.pdf", pC, width = 11, height = 12, dpi = 300)
-ggsave("figC_exact_ci.png", pC, width = 11, height = 12, dpi = 300)
+tiff("pics/figC_exact_ci.tiff", units = "in", res = 300, width = 11, height = 12, compression = "lzw")
+print(pC)
+dev.off()
 
 ################################################################################
 # PART D: CONCORDANCE ACROSS DONORS
@@ -812,7 +816,7 @@ pD <- ggplot(conc_long, aes(x = n, y = lower, color = outcome, group = outcome))
   ) +
   theme_pub
 
-tiff("pics/fig2_genetic_background.tiff", units = "in", res = 300, width = 7, height = 5)
+tiff("pics/fig2_genetic_background.tiff", units = "in", res = 300, width = 7, height = 5, compression = "lzw")
 print(pD)
 dev.off()
 

@@ -443,7 +443,7 @@ pD1 <- ggplot(full_icc_df, aes(x = icc)) +
   theme(plot.title = element_text(size = 14))
 
 
-tiff("../pics/figD_emp_median.tiff", units = "in", res = 300, width = 6, height = 5)
+tiff("pics/figD_emp_median.tiff", units = "in", res = 300, width = 6, height = 5)
 print(pD1)
 dev.off()
 

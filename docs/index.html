@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many lines?</title>
+<meta name="description" content="A route from the research question to the design of an iPSC or organoid study, with the calculations behind each branch.">
+<style>
+/* Layout: one column. The route diagram comes first, the calculator follows its three leaves. */
+:root {
+  --bg: #f2f5f7;
+  --surface: #ffffff;
+  --ink: #16212b;
+  --ink-2: #4b5a68;
+  --line: #cdd5dc;
+  --accent: #0d6a6a;
+  --accent-soft: #dceeec;
+  --warn: #8f5200;
+  --warn-soft: #fbecd0;
+  --start: #16212b;
+  --start-ink: #f2f5f7;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161b; --surface: #19212a; --ink: #e7ecf1; --ink-2: #a4b1be; --line: #34424f;
+    --accent: #5fc7bf; --accent-soft: #15383a; --warn: #e8b660; --warn-soft: #3b2d12;
+    --start: #e7ecf1; --start-ink: #10161b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161b; --surface: #19212a; --ink: #e7ecf1; --ink-2: #a4b1be; --line: #34424f;
+  --accent: #5fc7bf; --accent-soft: #15383a; --warn: #e8b660; --warn-soft: #3b2d12;
+  --start: #e7ecf1; --start-ink: #10161b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 var(--sans);
+}
+.wrap {
+  max-width: 1240px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 36px;
+}
+header { display: flex; flex-direction: column; gap: 6px; }
+h1 { font-size: 2rem; line-height: 1.15; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: 1.3rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+h3 { font-size: 1rem; margin: 0; }
+p { margin: 0; }
+.lede { color: var(--ink-2); max-width: 68ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.hint { color: var(--ink-2); font-size: 0.9rem; max-width: 80ch; }
+
+.route-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+svg.route { display: block; width: 100%; min-width: 1000px; height: auto; font-family: var(--sans); }
+.node { stroke-width: 1.5; }
+.node-start { fill: var(--start); stroke: var(--start); }
+.node-question { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+.node-leaf { fill: var(--accent-soft); stroke: var(--accent); }
+.node-caution { fill: var(--warn-soft); stroke: var(--warn); }
+.node-rule { fill: none; stroke: none; }
+.tag-leaf { fill: var(--accent); }
+.tag-caution { fill: var(--warn); }
+.tagtext { fill: var(--surface); font-size: 12.5px; font-weight: 700; }
+.t-title { fill: var(--ink); font-size: 15px; font-weight: 650; }
+.t-body { fill: var(--ink); font-size: 13.5px; }
+.node-start ~ .t-title, .node-start ~ .t-body { fill: var(--start-ink); }
+.node-rule ~ .t-body { fill: var(--ink-2); }
+.edge { fill: none; stroke: var(--ink-2); stroke-width: 1.6; }
+.edge-dashed { stroke-dasharray: 6 5; stroke: var(--warn); }
+.arrowhead { fill: var(--ink-2); }
+.arrowhead-dashed { fill: var(--warn); }
+.edge-label { fill: var(--ink); font-size: 12.5px; font-weight: 600; }
+.edge-label-bg { fill: var(--surface); }
+.band-rule { stroke: var(--line); stroke-width: 1.5; }
+.band-title { fill: var(--ink-2); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.leaf-link { cursor: pointer; }
+.leaf-link:hover .node, .leaf-link:focus-visible .node { stroke-width: 3; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab {
+  font: inherit; font-weight: 600; font-size: 0.95rem; color: var(--ink-2);
+  background: transparent; border: 1px solid var(--line); border-radius: 6px;
+  padding: 8px 14px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+}
+.tab .letter {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 4px;
+  background: var(--line); color: var(--ink); font-size: 0.8rem;
+}
+.tab[aria-selected="true"] { background: var(--surface); color: var(--ink); border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.tab[aria-selected="true"] .letter { background: var(--accent); color: var(--surface); }
+.tab:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+.panel-head { display: flex; flex-direction: column; gap: 4px; }
+.panel-head p { color: var(--ink-2); max-width: 78ch; }
+.cols { display: grid; grid-template-columns: minmax(250px, 320px) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+form { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label, .field .lab { font-size: 0.85rem; font-weight: 600; }
+.field small { color: var(--ink-2); font-size: 0.8rem; line-height: 1.35; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+input[type="number"], select {
+  font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 5px; padding: 7px 9px; width: 100%; min-width: 0; font-variant-numeric: tabular-nums;
+}
+.quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.quick button {
+  font: inherit; font-size: 0.8rem; color: var(--accent); background: var(--accent-soft);
+  border: 1px solid transparent; border-radius: 999px; padding: 3px 10px; cursor: pointer;
+}
+.out { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.results { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0 28px; }
+.res { border-top: 1px solid var(--line); padding: 10px 0 12px; display: flex; flex-direction: column; gap: 2px; }
+.res dt { font-size: 0.85rem; font-weight: 600; color: var(--ink-2); }
+.res dd { margin: 0; }
+.res .val { font-size: 1.55rem; font-weight: 650; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.res .val.low { color: var(--warn); }
+.res .val.ok { color: var(--accent); }
+.res .note { font-size: 0.83rem; color: var(--ink-2); line-height: 1.4; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 600; padding-bottom: 6px; }
+th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-weight: 600; color: var(--ink-2); white-space: normal; vertical-align: bottom; line-height: 1.25; }
+th:first-child, td:first-child { text-align: left; }
+tr.mine td { background: var(--accent-soft); font-weight: 600; }
+td.low { color: var(--warn); }
+.scope { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; color: var(--ink-2); font-size: 0.9rem; max-width: 78ch; }
+.sources table { font-size: 0.85rem; }
+.sources td, .sources th { white-space: normal; }
+.sources td:last-child, .sources th:last-child { text-align: left; }
+.formulas { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 6px; color: var(--ink-2); font-size: 0.9rem; max-width: 92ch; }
+.formulas code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.85em; color: var(--ink); }
+footer { color: var(--ink-2); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 14px; max-width: 92ch; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>How many lines?</h1>
+  <p class="lede">A route from the research question to the design of an iPSC or organoid study, and the calculations behind each branch. Power is one of several things a design has to deliver, so each calculation also reports how far a significant result overstates the effect and what agreement between donors can show.</p>
+</header>
+
+<section aria-labelledby="route-h">
+  <h2 id="route-h">The route</h2>
+  <div class="route-wrap">
+<svg class="route" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1118.5" role="img" aria-labelledby="route-title route-desc">
+<title id="route-title">Route from the research question to a design</title>
+<desc id="route-desc">A decision tree. Start from the effect size measured in people. If the factor can be applied to a line, compare within one line for a claim about one genetic background, or pair the comparison across donors for a claim about people in general. If the factor belongs to the donor and the causal variant is known, edit it into several lines and pair across donors. If the variant is unknown, the number of donors per group follows from the effect size in SDs across lines.</desc>
+
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker><marker id="arrowd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead arrowhead-dashed" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<path class="edge" d="M650,121.5 V148.5" marker-end="url(#arrow)"/>
+<path class="edge" d="M520,244.5 V270.5 H290 V295.5" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="301" y="261.5" width="34.9375" height="17"/>
+<text class="edge-label" x="306" y="274.5" text-anchor="start">Yes</text>
+<path class="edge" d="M780,244.5 V270.5 H950 V295.5" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="761.5625000000001" y="261.5" width="177.43749999999991" height="17"/>
+<text class="edge-label" x="934" y="274.5" text-anchor="end">No, it belongs to the donor</text>
+<path class="edge" d="M180,366.5 V392.5 H154 V448.5" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="119" y="400.5" width="112.88499999999999" height="17"/>
+<text class="edge-label" x="124" y="413.5" text-anchor="start">One background</text>
+<path class="edge" d="M390,366.5 V448.5" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="397" y="400.5" width="120.57999999999998" height="17"/>
+<text class="edge-label" x="402" y="413.5" text-anchor="start">People in general</text>
+<path class="edge" d="M820,391.5 V417.5 H542 V448.5" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="604.5862500000001" y="395.5" width="192.82749999999984" height="17"/>
+<text class="edge-label" x="701" y="408.5" text-anchor="middle">Yes, edit it into several lines</text>
+<path class="edge" d="M950,391.5 V448.5" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="957" y="412.5" width="27.2425" height="17"/>
+<text class="edge-label" x="962" y="425.5" text-anchor="start">No</text>
+<path class="edge" d="M780,544.5 V564.5 H738 V583.5" marker-end="url(#arrow)"/>
+<path class="edge" d="M956,544.5 V583.5" marker-end="url(#arrow)"/>
+<path class="edge" d="M1120,544.5 V564.5 H1178 V583.5" marker-end="url(#arrow)"/>
+<path class="edge edge-dashed" d="M1284,630.5 H1294 V200 H898" marker-end="url(#arrowd)"/>
+<rect class="edge-label-bg" x="915" y="160" width="191.9724999999999" height="17"/>
+<text class="edge-label" x="920" y="173" text-anchor="start">Find the target in the cohort,</text>
+<rect class="edge-label-bg" x="915" y="176" width="219.7599999999999" height="17"/>
+<text class="edge-label" x="920" y="189" text-anchor="start">then return with a factor to apply</text>
+<g>
+<rect class="node node-start" x="330" y="14" width="640" height="107.5" rx="6"/>
+<text class="t-title" x="344" y="41">Start from the effect measured in people</text>
+<text class="t-body" x="344" y="67.5">In Alzheimer's disease against control cortex the median protein differs 1.03-fold, the</text>
+<text class="t-body" x="344" y="86">top tenth differ by 1.10-fold or more and 1.7% exceed 1.2-fold. Plan for an effect of this</text>
+<text class="t-body" x="344" y="104.5">size unless your own data show a larger one.</text>
+</g>
+<g>
+<rect class="node node-question" x="410" y="155.5" width="480" height="89" rx="22"/>
+<text class="t-title" x="424" y="182.5">Can the factor be applied to a line?</text>
+<text class="t-body" x="424" y="209">A drug, an edit, an exposure, a knock-down or time in culture</text>
+<text class="t-body" x="424" y="227.5">can. A diagnosis cannot.</text>
+</g>
+<g>
+<rect class="node node-question" x="70" y="302.5" width="440" height="64" rx="22"/>
+<text class="t-title" x="84" y="329.5">Is the claim about one genetic background or about</text>
+<text class="t-title" x="84" y="349.5">people in general?</text>
+</g>
+<g>
+<rect class="node node-question" x="730" y="302.5" width="440" height="89" rx="22"/>
+<text class="t-title" x="744" y="329.5">Is the causal variant known?</text>
+<text class="t-body" x="744" y="356">Sporadic disease and polygenic risk leave no variant to</text>
+<text class="t-body" x="744" y="374.5">edit, so an isogenic pair cannot be made.</text>
+</g>
+<a href="#within" class="leaf-link" aria-label="Within one line. Open the calculator for this design.">
+<rect class="node node-leaf" x="16" y="455.5" width="276" height="269.5" rx="6"/>
+<rect class="tag tag-leaf" x="30" y="467.5" width="22" height="20" rx="4"/>
+<text class="tagtext" x="41" y="482.5" text-anchor="middle">A</text>
+<text class="t-title" x="60" y="482.5">Within one line</text>
+<text class="t-body" x="30" y="509">The unit is the organoid or the</text>
+<text class="t-body" x="30" y="527.5">differentiation.</text>
+<text class="t-body" x="30" y="553">Organoid protein varies within a</text>
+<text class="t-body" x="30" y="571.5">line with an SD of 0.28 log2. Ten</text>
+<text class="t-body" x="30" y="590">organoids per arm detect a</text>
+<text class="t-body" x="30" y="608.5">1.30-fold change and twenty detect</text>
+<text class="t-body" x="30" y="627">1.20-fold.</text>
+<text class="t-body" x="30" y="652.5">The result holds for that genome.</text>
+<text class="t-body" x="30" y="671">An edited line needs at least two</text>
+<text class="t-body" x="30" y="689.5">independent clones. An inbred</text>
+<text class="t-body" x="30" y="708">mouse cohort is this design.</text>
+</a>
+<a href="#paired" class="leaf-link" aria-label="Paired across donors. Open the calculator for this design.">
+<rect class="node node-leaf" x="312" y="455.5" width="290" height="269.5" rx="6"/>
+<rect class="tag tag-leaf" x="326" y="467.5" width="22" height="20" rx="4"/>
+<text class="tagtext" x="337" y="482.5" text-anchor="middle">B</text>
+<text class="t-title" x="356" y="482.5">Paired across donors</text>
+<text class="t-body" x="326" y="509">Every line receives both arms. The</text>
+<text class="t-body" x="326" y="527.5">mean effect is tested against the</text>
+<text class="t-body" x="326" y="546">variation in response between</text>
+<text class="t-body" x="326" y="564.5">donors.</text>
+<text class="t-body" x="326" y="590">Eight donors give 57 to 81% power at</text>
+<text class="t-body" x="326" y="608.5">1.22-fold and 89 to 99% at 1.34-fold.</text>
+<text class="t-body" x="326" y="634">Report the mean and its spread.</text>
+<text class="t-body" x="326" y="652.5">Agreement of three lines shows at</text>
+<text class="t-body" x="326" y="671">95% confidence that at least 37% of</text>
+<text class="t-body" x="326" y="689.5">people respond that way. Five lines</text>
+<text class="t-body" x="326" y="708">show 55% and fourteen show 80%.</text>
+</a>
+<g>
+<rect class="node node-question" x="720" y="455.5" width="460" height="89" rx="22"/>
+<text class="t-title" x="734" y="482.5">How large is the effect in SDs across lines?</text>
+<text class="t-body" x="734" y="509">One SD is the spread of a single sample across unrelated</text>
+<text class="t-body" x="734" y="527.5">lines.</text>
+</g>
+<a href="#between" class="leaf-link" aria-label="2 SD or more. Open the calculator for this design.">
+<rect class="node node-leaf" x="636" y="590.5" width="204" height="214" rx="6"/>
+<rect class="tag tag-leaf" x="650" y="602.5" width="22" height="20" rx="4"/>
+<text class="tagtext" x="661" y="617.5" text-anchor="middle">C</text>
+<text class="t-title" x="680" y="617.5">2 SD or more</text>
+<text class="t-body" x="650" y="644">Three to five donors per</text>
+<text class="t-body" x="650" y="662.5">group reach 80% power.</text>
+<text class="t-body" x="650" y="688">With five, a significant</text>
+<text class="t-body" x="650" y="706.5">estimate sits within 3%</text>
+<text class="t-body" x="650" y="725">of the true effect.</text>
+<text class="t-body" x="650" y="750.5">Use it when earlier data</text>
+<text class="t-body" x="650" y="769">show an effect this</text>
+<text class="t-body" x="650" y="787.5">large.</text>
+</a>
+<a href="#between" class="leaf-link" aria-label="1 to 1.5 SD. Open the calculator for this design.">
+<rect class="node node-leaf" x="854" y="590.5" width="204" height="188.5" rx="6"/>
+<rect class="tag tag-leaf" x="868" y="602.5" width="22" height="20" rx="4"/>
+<text class="tagtext" x="879" y="617.5" text-anchor="middle">C</text>
+<text class="t-title" x="898" y="617.5">1 to 1.5 SD</text>
+<text class="t-body" x="868" y="644">Four to thirteen donors</text>
+<text class="t-body" x="868" y="662.5">per group reach 80%</text>
+<text class="t-body" x="868" y="681">power.</text>
+<text class="t-body" x="868" y="706.5">Five give 38 to 95%</text>
+<text class="t-body" x="868" y="725">power, and a significant</text>
+<text class="t-body" x="868" y="743.5">estimate overstates the</text>
+<text class="t-body" x="868" y="762">effect by up to 1.4 times.</text>
+</a>
+<a href="#between" class="leaf-link" aria-label="Below 1 SD. Open the calculator for this design.">
+<rect class="node node-caution" x="1072" y="590.5" width="212" height="269.5" rx="6"/>
+<rect class="tag tag-caution" x="1086" y="602.5" width="22" height="20" rx="4"/>
+<text class="tagtext" x="1097" y="617.5" text-anchor="middle">C</text>
+<text class="t-title" x="1116" y="617.5">Below 1 SD</text>
+<text class="t-body" x="1086" y="644">Sporadic Alzheimer's</text>
+<text class="t-body" x="1086" y="662.5">disease sits at 0.35 SD for</text>
+<text class="t-body" x="1086" y="681">the median protein and</text>
+<text class="t-body" x="1086" y="699.5">0.73 SD for the top tenth.</text>
+<text class="t-body" x="1086" y="725">These need 45 to 91 and</text>
+<text class="t-body" x="1086" y="743.5">11 to 21 donors per group.</text>
+<text class="t-body" x="1086" y="769">Five donors give 9 to 13%</text>
+<text class="t-body" x="1086" y="787.5">and 24 to 42% power, and</text>
+<text class="t-body" x="1086" y="806">a significant estimate</text>
+<text class="t-body" x="1086" y="824.5">overstates the effect 1.4</text>
+<text class="t-body" x="1086" y="843">to 3.3 times.</text>
+</a>
+<line class="band-rule" x1="16" y1="904" x2="1284" y2="904"/>
+<text class="band-title" x="16" y="927">In every design</text>
+<g>
+<rect class="node node-rule" x="16" y="938" width="244" height="164.5" rx="6"/>
+<text class="t-title" x="30" y="965">The line is the unit</text>
+<text class="t-body" x="30" y="1011.5">Organoids analysed as</text>
+<text class="t-body" x="30" y="1030">independent samples give 11</text>
+<text class="t-body" x="30" y="1048.5">to 54% false positives at a</text>
+<text class="t-body" x="30" y="1067">nominal 5%.</text>
+</g>
+<g>
+<rect class="node node-rule" x="272" y="938" width="244" height="164.5" rx="6"/>
+<text class="t-title" x="286" y="965">Replicates run out</text>
+<text class="t-body" x="286" y="1011.5">Six organoids from a line are</text>
+<text class="t-body" x="286" y="1030">worth 1.4 to 3 independent</text>
+<text class="t-body" x="286" y="1048.5">observations, and no number is</text>
+<text class="t-body" x="286" y="1067">worth more than 1/ICC.</text>
+</g>
+<g>
+<rect class="node node-rule" x="528" y="938" width="244" height="164.5" rx="6"/>
+<text class="t-title" x="542" y="965">State what the design can</text>
+<text class="t-title" x="542" y="985">detect</text>
+<text class="t-body" x="542" y="1011.5">Give the smallest effect</text>
+<text class="t-body" x="542" y="1030">detected with 80% power</text>
+<text class="t-body" x="542" y="1048.5">before reading a hit or a null.</text>
+</g>
+<g>
+<rect class="node node-rule" x="784" y="938" width="244" height="164.5" rx="6"/>
+<text class="t-title" x="798" y="965">Significant effects are</text>
+<text class="t-title" x="798" y="985">overstated</text>
+<text class="t-body" x="798" y="1011.5">When power is low, the</text>
+<text class="t-body" x="798" y="1030">estimates that reach</text>
+<text class="t-body" x="798" y="1048.5">significance are the large</text>
+<text class="t-body" x="798" y="1067">ones. Report how far they are</text>
+<text class="t-body" x="798" y="1085.5">expected to overstate.</text>
+</g>
+<g>
+<rect class="node node-rule" x="1040" y="938" width="244" height="164.5" rx="6"/>
+<text class="t-title" x="1054" y="965">Donor variance needs</text>
+<text class="t-title" x="1054" y="985">many lines</text>
+<text class="t-body" x="1054" y="1011.5">At a true ICC of 20% the</text>
+<text class="t-body" x="1054" y="1030">estimate from three lines falls</text>
+<text class="t-body" x="1054" y="1048.5">anywhere between 0 and 65%,</text>
+<text class="t-body" x="1054" y="1067">and a third of estimates are</text>
+<text class="t-body" x="1054" y="1085.5">exactly zero.</text>
+</g>
+</svg>
+  </div>
+  <p class="hint">Numbers on the diagram are for 80% power at p &lt; 0.05 on one feature. Designs A and B use the SD of protein abundance within a cerebral organoid line and five organoids per arm, and B takes the variation in response between donors measured in stimulated macrophages. Design C uses six replicates per donor and ICCs from 20 to 65%, and its Alzheimer's figures take the organoid ICC of 62% as the upper value. Select a design to change these values.</p>
+</section>
+
+<section aria-labelledby="calc-h" id="calculator">
+  <h2 id="calc-h">The calculations</h2>
+  <div class="tabs" role="tablist" aria-label="Design">
+    <button class="tab" role="tab" id="tab-within" aria-controls="panel-within" aria-selected="false" data-tab="within"><span class="letter">A</span>Within one line</button>
+    <button class="tab" role="tab" id="tab-paired" aria-controls="panel-paired" aria-selected="false" data-tab="paired"><span class="letter">B</span>Paired across donors</button>
+    <button class="tab" role="tab" id="tab-between" aria-controls="panel-between" aria-selected="true" data-tab="between"><span class="letter">C</span>Between donors</button>
+    <button class="tab" role="tab" id="tab-pilot" aria-controls="panel-pilot" aria-selected="false" data-tab="pilot"><span class="letter">D</span>Donor variance from a pilot</button>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-within" aria-labelledby="tab-within" hidden>
+    <div class="panel-head">
+      <h3>A. Within one line</h3>
+      <p>Two arms of the same line, with the organoid or the differentiation as the unit. The same calculation applies to an inbred mouse cohort.</p>
+    </div>
+    <div class="cols">
+      <form id="form-within" onsubmit="return false">
+        <div class="field">
+          <label for="a-preset">Measured variation</label>
+          <select id="a-preset"></select>
+        </div>
+        <div class="field">
+          <label for="a-sd">SD of one unit within the genome (log2)</label>
+          <input type="number" id="a-sd" min="0.001" step="0.001" value="0.284">
+        </div>
+        <div class="field">
+          <label for="a-n">Units per arm</label>
+          <input type="number" id="a-n" min="2" max="20000" step="1" value="10">
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="a-fc">Fold change</label>
+            <input type="number" id="a-fc" min="1.001" step="0.01" value="1.20">
+          </div>
+          <div class="field">
+            <label for="a-d">The same in SD</label>
+            <input type="number" id="a-d" min="0.001" step="0.01">
+          </div>
+        </div>
+      </form>
+      <div class="out">
+        <dl class="results" id="a-results"></dl>
+        <div class="tablewrap"><table id="a-table"></table></div>
+        <p class="scope">The result describes this genome. Agreement in a second line does not extend it to people in general, which is the question design B answers.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-paired" aria-labelledby="tab-paired" hidden>
+    <div class="panel-head">
+      <h3>B. Paired across donors</h3>
+      <p>Every donor line receives both arms. The mean effect is tested against the donor-by-treatment variation, so the answer extends to other donors only as far as the panel shows.</p>
+    </div>
+    <div class="cols">
+      <form id="form-paired" onsubmit="return false">
+        <div class="field">
+          <label for="b-preset">Measured variation within a line</label>
+          <select id="b-preset"></select>
+        </div>
+        <div class="field">
+          <label for="b-sd">SD of one replicate within a line (log2)</label>
+          <input type="number" id="b-sd" min="0.001" step="0.001" value="0.284">
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="b-a">Donors</label>
+            <input type="number" id="b-a" min="2" max="2000" step="1" value="5">
+          </div>
+          <div class="field">
+            <label for="b-k">Replicates per arm</label>
+            <input type="number" id="b-k" min="1" max="1000" step="1" value="5">
+          </div>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="b-fc">Fold change</label>
+            <input type="number" id="b-fc" min="1.001" step="0.01" value="1.22">
+          </div>
+          <div class="field">
+            <label for="b-d">The same in SD</label>
+            <input type="number" id="b-d" min="0.001" step="0.01">
+          </div>
+        </div>
+        <div class="field">
+          <label for="b-int-preset">Variation in response between donors</label>
+          <select id="b-int-preset"></select>
+        </div>
+        <div class="field">
+          <label for="b-int">Donor-by-treatment SD, in replicate SDs</label>
+          <input type="number" id="b-int" min="0" step="0.01" value="0.40">
+        </div>
+      </form>
+      <div class="out">
+        <dl class="results" id="b-results"></dl>
+        <div class="tablewrap"><table id="b-table"></table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-between" aria-labelledby="tab-between">
+    <div class="panel-head">
+      <h3>C. Between donors</h3>
+      <p>Patient lines against control lines when the variant is unknown. The donor is the unit and replicates from one donor are averaged before the test.</p>
+    </div>
+    <div class="cols">
+      <form id="form-between" onsubmit="return false">
+        <div class="field">
+          <label for="c-preset">Measured variation</label>
+          <select id="c-preset"></select>
+          <small id="c-preset-note"></small>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="c-sd">SD across lines (log2)</label>
+            <input type="number" id="c-sd" min="0.001" step="0.001" value="0.469">
+          </div>
+          <div class="field">
+            <label for="c-icc">ICC (%)</label>
+            <input type="number" id="c-icc" min="0" max="99" step="0.1" value="62.3">
+          </div>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="c-n">Donors per group</label>
+            <input type="number" id="c-n" min="2" max="5000" step="1" value="5">
+          </div>
+          <div class="field">
+            <label for="c-k">Replicates per donor</label>
+            <input type="number" id="c-k" min="1" max="1000" step="1" value="6">
+          </div>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="c-fc">Fold change</label>
+            <input type="number" id="c-fc" min="1.001" step="0.01">
+          </div>
+          <div class="field">
+            <label for="c-d">The same in SD</label>
+            <input type="number" id="c-d" min="0.001" step="0.01" value="0.7344">
+          </div>
+        </div>
+        <div class="field">
+          <span class="lab">Effects measured in Alzheimer's disease cortex</span>
+          <div class="quick">
+            <button type="button" id="c-q-median">Median protein, 0.35 SD</button>
+            <button type="button" id="c-q-top">Top tenth, 0.73 SD</button>
+          </div>
+          <small>These set the effect in SD. The fold change beside it is that effect on the scale of the selected assay.</small>
+        </div>
+        <div class="field">
+          <label for="c-maf">Allele frequency of a variant of interest (%)</label>
+          <input type="number" id="c-maf" min="0.1" max="50" step="0.1" value="5">
+        </div>
+      </form>
+      <div class="out">
+        <dl class="results" id="c-results"></dl>
+        <div class="tablewrap"><table id="c-table"></table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-pilot" aria-labelledby="tab-pilot" hidden>
+    <div class="panel-head">
+      <h3>D. Donor variance from a pilot</h3>
+      <p>What a small panel returns when it is used to estimate the ICC. A power calculation that takes its ICC from a pilot of this size inherits the range shown here.</p>
+    </div>
+    <div class="cols">
+      <form id="form-pilot" onsubmit="return false">
+        <div class="field">
+          <label for="d-n">Donors</label>
+          <input type="number" id="d-n" min="2" max="2000" step="1" value="5">
+        </div>
+        <div class="field">
+          <label for="d-k">Replicates per donor</label>
+          <input type="number" id="d-k" min="2" max="1000" step="1" value="6">
+        </div>
+        <div class="field">
+          <label for="d-icc">True ICC (%)</label>
+          <input type="number" id="d-icc" min="1" max="99" step="1" value="20">
+          <small>Measured medians: 10% for iPSC protein, 19 to 62% for iPSC RNA-seq, 62 to 68% for organoid protein.</small>
+        </div>
+      </form>
+      <div class="out">
+        <dl class="results" id="d-results"></dl>
+        <div class="tablewrap"><table id="d-table"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sources" aria-labelledby="src-h">
+  <h2 id="src-h">Where the numbers come from</h2>
+  <p class="hint">Each value is the median across genes or proteins of one dataset. SDs and fold changes compare within a platform only, because TMT ratios, DIA and label-free intensities sit on different scales.</p>
+  <div class="tablewrap"><table id="src-table"></table></div>
+  <h3>Calculations</h3>
+  <ul class="formulas">
+    <li>Every test is two-sided at p &lt; 0.05 on a single feature, for a balanced design with normal errors. No correction for the number of features is applied.</li>
+    <li>Between donors: the variance of the group difference is <code>(2/n) × SD² × (ICC + (1 − ICC)/k)</code> and the test is a t-test on donor means with <code>2n − 2</code> degrees of freedom.</li>
+    <li>Paired across donors: with effect <code>β</code> and donor-by-treatment SD <code>σ</code> in replicate SDs, each donor's observed effect has variance <code>2σ² + 2/k</code>. The mean is tested by a paired t-test on <code>a − 1</code> degrees of freedom. The share of people responding against the mean is <code>Φ(−β/(σ√2))</code>.</li>
+    <li>The fold change reported when significant is the median absolute estimate among significant results, obtained by integrating over the distribution of the estimated standard error.</li>
+    <li>Replicates: <code>k</code> replicates are worth <code>k/(1 + (k − 1) × ICC)</code> independent observations, which cannot exceed <code>1/ICC</code>.</li>
+    <li>Agreement: if all <code>a</code> donors agree, the share of people who respond in that direction is at least <code>0.05^(1/a)</code> with 95% confidence.</li>
+    <li>Donor variance: the one-way ANOVA F statistic is a central F scaled by <code>1 + k × ICC/(1 − ICC)</code>, which gives the power, the chance of an estimate of zero and the range of estimates.</li>
+    <li>Carriers: the chance that <code>n</code> donors include no carrier of a variant with allele frequency <code>p</code> is <code>(1 − p)^(2n)</code>.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Companion to <em>Adding iPSC donor lines does not adequately control for genetic heterogeneity</em>. The values are reproduced by the R scripts in the repository, and every calculation on this page was checked against them.</p>
+</footer>
+
+</div>
+<script>
+const Calc = (function () {
+  function lgamma(x) {
+    const g = 7;
+    const c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028,
+      771.32342877765313, -176.61502916214059, 12.507343278686905,
+      -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lgamma(1 - x);
+    x -= 1;
+    let a = c[0];
+    const t = x + g + 0.5;
+    for (let i = 1; i < g + 2; i++) a += c[i] / (x + i);
+    return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a);
+  }
+
+  function pnorm(x) {
+    const z = Math.abs(x);
+    let p;
+    if (z > 37) {
+      p = 0;
+    } else {
+      const e = Math.exp(-z * z / 2);
+      if (z < 7.07106781186547) {
+        let b = 3.52624965998911e-02 * z + 0.700383064443688;
+        b = b * z + 6.37396220353165;
+        b = b * z + 33.912866078383;
+        b = b * z + 112.079291497871;
+        b = b * z + 221.213596169931;
+        b = b * z + 220.206867912376;
+        let d = 8.83883476483184e-02 * z + 1.75566716318264;
+        d = d * z + 16.064177579207;
+        d = d * z + 86.7807322029461;
+        d = d * z + 296.564248779674;
+        d = d * z + 637.333633378831;
+        d = d * z + 793.826512519948;
+        d = d * z + 440.413735824752;
+        p = e * b / d;
+      } else {
+        let b = z + 0.65;
+        b = z + 4 / b;
+        b = z + 3 / b;
+        b = z + 2 / b;
+        b = z + 1 / b;
+        p = e / b / 2.506628274631;
+      }
+    }
+    return x > 0 ? 1 - p : p;
+  }
+
+  function betacf(a, b, x) {
+    const tiny = 1e-300;
+    const qab = a + b, qap = a + 1, qam = a - 1;
+    let c = 1, d = 1 - qab * x / qap;
+    if (Math.abs(d) < tiny) d = tiny;
+    d = 1 / d;
+    let h = d;
+    for (let m = 1; m <= 600; m++) {
+      const m2 = 2 * m;
+      let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+      d = 1 + aa * d; if (Math.abs(d) < tiny) d = tiny;
+      c = 1 + aa / c; if (Math.abs(c) < tiny) c = tiny;
+      d = 1 / d; h *= d * c;
+      aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+      d = 1 + aa * d; if (Math.abs(d) < tiny) d = tiny;
+      c = 1 + aa / c; if (Math.abs(c) < tiny) c = tiny;
+      d = 1 / d;
+      const del = d * c;
+      h *= del;
+      if (Math.abs(del - 1) < 1e-15) break;
+    }
+    return h;
+  }
+
+  function pbeta(x, a, b) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    if (x < (a + 1) / (a + b + 2)) return bt * betacf(a, b, x) / a;
+    return 1 - bt * betacf(b, a, 1 - x) / b;
+  }
+
+  function pf(f, d1, d2) {
+    if (f <= 0) return 0;
+    return pbeta(d1 * f / (d1 * f + d2), d1 / 2, d2 / 2);
+  }
+
+  function pt(t, df) {
+    const p = 0.5 * pbeta(df / (df + t * t), df / 2, 0.5);
+    return t > 0 ? 1 - p : p;
+  }
+
+  function solve(fn, lo, hi, target) {
+    let flo = fn(lo) - target;
+    for (let i = 0; i < 200; i++) {
+      const mid = 0.5 * (lo + hi);
+      const fm = fn(mid) - target;
+      if ((fm < 0) === (flo < 0)) { lo = mid; flo = fm; } else { hi = mid; }
+      if (hi - lo < 1e-12 * Math.max(1, Math.abs(mid))) break;
+    }
+    return 0.5 * (lo + hi);
+  }
+
+  function qf(p, d1, d2) {
+    let hi = 1;
+    while (pf(hi, d1, d2) < p && hi < 1e12) hi *= 2;
+    return solve(function (f) { return pf(f, d1, d2); }, 0, hi, p);
+  }
+
+  function qt(p, df) {
+    let hi = 1;
+    while (pt(hi, df) < p && hi < 1e12) hi *= 2;
+    return solve(function (t) { return pt(t, df); }, -hi, hi, p);
+  }
+
+  const gridCache = {};
+  function chiGrid(df, m) {
+    const key = df + ":" + m;
+    if (gridCache[key]) return gridCache[key];
+    const centre = Math.sqrt(Math.max(df - 0.5, 0));
+    const lo = Math.max(0, centre - 8.5);
+    const hi = centre + 8.5;
+    const h = (hi - lo) / m;
+    const logc = (1 - df / 2) * Math.LN2 - lgamma(df / 2);
+    const ys = new Float64Array(m + 1), ws = new Float64Array(m + 1);
+    let total = 0;
+    for (let i = 0; i <= m; i++) {
+      const y = lo + i * h;
+      let dens;
+      if (y === 0) dens = df === 1 ? Math.exp(logc) : 0;
+      else dens = Math.exp(logc + (df - 1) * Math.log(y) - y * y / 2);
+      const sw = (i === 0 || i === m) ? 1 : (i % 2 === 1 ? 4 : 2);
+      ys[i] = y; ws[i] = dens * sw * h / 3;
+      total += ws[i];
+    }
+    for (let i = 0; i <= m; i++) ws[i] /= total;
+    gridCache[key] = { y: ys, w: ws };
+    return gridCache[key];
+  }
+
+  function tDesign(mu, df, alpha) {
+    alpha = alpha || 0.05;
+    const tcrit = qt(1 - alpha / 2, df);
+    const g = chiGrid(df, 600);
+    const rdf = Math.sqrt(df);
+    let power = 0, wrong = 0;
+    for (let i = 0; i < g.y.length; i++) {
+      const c = tcrit * g.y[i] / rdf;
+      const up = pnorm(mu - c), dn = pnorm(-mu - c);
+      power += g.w[i] * (up + dn);
+      wrong += g.w[i] * dn;
+    }
+    return { power: power, signError: power > 0 ? wrong / power : NaN, tcrit: tcrit };
+  }
+
+  function tPower(mu, df, alpha) { return tDesign(mu, df, alpha).power; }
+
+  function tExaggeration(mu, df, alpha) {
+    alpha = alpha || 0.05;
+    if (!(mu > 0)) return NaN;
+    const d = tDesign(mu, df, alpha);
+    const g = chiGrid(df, 600);
+    const rdf = Math.sqrt(df);
+    function below(x) {
+      let s = 0;
+      for (let i = 0; i < g.y.length; i++) {
+        const c = d.tcrit * g.y[i] / rdf;
+        if (x > c) s += g.w[i] * ((pnorm(x - mu) - pnorm(c - mu)) + (pnorm(-c - mu) - pnorm(-x - mu)));
+      }
+      return s / d.power;
+    }
+    let hi = Math.max(1, mu);
+    while (below(hi) < 0.5 && hi < 1e6) hi *= 2;
+    return solve(below, 0, hi, 0.5) / mu;
+  }
+
+  function tMde(seUnit, df, target, alpha) {
+    target = target || 0.8;
+    let hi = 1;
+    while (tPower(hi, df, alpha) < target && hi < 1e6) hi *= 2;
+    return solve(function (m) { return tPower(m, df, alpha); }, 0, hi, target) * seUnit;
+  }
+
+  function seBetween(n, k, icc) { return Math.sqrt((2 / n) * (icc + (1 - icc) / k)); }
+
+  function between(n, k, icc, delta) {
+    const se = seBetween(n, k, icc), df = 2 * n - 2;
+    const d = tDesign(delta / se, df);
+    return {
+      power: d.power, signError: d.signError,
+      exaggeration: tExaggeration(delta / se, df),
+      mde: tMde(se, df)
+    };
+  }
+
+  function betweenDonorsRequired(k, icc, delta, target, nMax) {
+    target = target || 0.8; nMax = nMax || 5000;
+    function pw(n) { return tPower(delta / seBetween(n, k, icc), 2 * n - 2); }
+    if (pw(2) >= target) return 2;
+    let lo = 2, hi = 4;
+    while (hi <= nMax && pw(hi) < target) { lo = hi; hi *= 2; }
+    if (hi > nMax) { if (pw(nMax) < target) return null; hi = nMax; }
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (pw(mid) >= target) hi = mid; else lo = mid; }
+    return hi;
+  }
+
+  function naiveFpr(n, k, icc, alpha) {
+    alpha = alpha || 0.05;
+    if (k < 2) return alpha;
+    const m = n * k;
+    const tcrit = qt(1 - alpha / 2, 2 * m - 2);
+    const theta = 1 + k * icc / (1 - icc);
+    const ga = chiGrid(2 * n * (k - 1), 240);
+    const denom = 2 * (m - 1);
+    let out = 0;
+    if (n < 2) {
+      for (let i = 0; i < ga.y.length; i++) {
+        out += ga.w[i] * 2 * pnorm(-tcrit * Math.sqrt(ga.y[i] * ga.y[i] / theta / denom));
+      }
+      return out;
+    }
+    const gb = chiGrid(2 * (n - 1), 240);
+    for (let i = 0; i < ga.y.length; i++) {
+      const a = ga.y[i] * ga.y[i] / theta;
+      let inner = 0;
+      for (let j = 0; j < gb.y.length; j++) {
+        inner += gb.w[j] * 2 * pnorm(-tcrit * Math.sqrt((a + gb.y[j] * gb.y[j]) / denom));
+      }
+      out += ga.w[i] * inner;
+    }
+    return out;
+  }
+
+  function replicates(k, icc) {
+    const deff = 1 + (k - 1) * icc;
+    return { deff: deff, worth: k / deff, ceiling: icc > 0 ? 1 / icc : Infinity };
+  }
+
+  function carriers(p, donors) {
+    const c = 2 * donors;
+    const none = Math.pow(1 - p, c);
+    const carrier = 1 - Math.pow(1 - p, 2);
+    const noCarrier = Math.pow(1 - carrier, donors);
+    const oneCarrier = donors * carrier * Math.pow(1 - carrier, donors - 1);
+    return { none: none, atLeastOne: 1 - none, atLeastTwo: 1 - noCarrier - oneCarrier };
+  }
+
+  function oneLine(n, delta) {
+    const se = Math.sqrt(2 / n), df = 2 * n - 2;
+    const d = tDesign(delta / se, df);
+    return {
+      power: d.power, signError: d.signError,
+      exaggeration: tExaggeration(delta / se, df),
+      mde: tMde(se, df)
+    };
+  }
+
+  function unitsRequired(delta, target, nMax) {
+    target = target || 0.8; nMax = nMax || 20000;
+    function pw(n) { return tPower(delta / Math.sqrt(2 / n), 2 * n - 2); }
+    if (pw(2) >= target) return 2;
+    let lo = 2, hi = 4;
+    while (hi <= nMax && pw(hi) < target) { lo = hi; hi *= 2; }
+    if (hi > nMax) { if (pw(nMax) < target) return null; hi = nMax; }
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (pw(mid) >= target) hi = mid; else lo = mid; }
+    return hi;
+  }
+
+  function orthant(beta, sdTrue, sdNoise) {
+    const m = 600;
+    function segment(lo, hi) {
+      let pos = 0, neg = 0;
+      if (!(hi > lo)) return [0, 0];
+      const h = (hi - lo) / m;
+      for (let i = 0; i <= m; i++) {
+        const t = lo + i * h;
+        const z = (t - beta) / sdTrue;
+        const w = Math.exp(-z * z / 2) / (sdTrue * Math.sqrt(2 * Math.PI)) *
+          ((i === 0 || i === m) ? 1 : (i % 2 === 1 ? 4 : 2)) * h / 3;
+        const obsPos = pnorm(t / sdNoise);
+        pos += w * obsPos; neg += w * (1 - obsPos);
+      }
+      return [pos, neg];
+    }
+    const lo = beta - 9 * sdTrue, hi = beta + 9 * sdTrue;
+    const below = segment(Math.min(lo, 0), Math.min(hi, 0));
+    const above = segment(Math.max(lo, 0), Math.max(hi, 0));
+    return { pp: above[0], np: above[1], pn: below[0], nn: below[1] };
+  }
+
+  function paired(a, k, beta, sigmaInt) {
+    const df = a - 1;
+    const sdObs = Math.sqrt(2 * sigmaInt * sigmaInt + 2 / k);
+    const se = sdObs / Math.sqrt(a);
+    const d = tDesign(beta / se, df);
+    const out = {
+      power: d.power, signError: d.signError,
+      exaggeration: tExaggeration(beta / se, df),
+      mde: tMde(se, df)
+    };
+    const qObs = pnorm(-beta / sdObs);
+    out.allAgree = Math.pow(1 - qObs, a) + Math.pow(qObs, a);
+    if (sigmaInt > 0) {
+      const sdTrue = Math.SQRT2 * sigmaInt;
+      const q = pnorm(-beta / sdTrue);
+      out.opposite = q;
+      out.allAgreeTrue = Math.pow(1 - q, a) + Math.pow(q, a);
+      const o = orthant(beta, sdTrue, Math.sqrt(2 / k));
+      const both = Math.pow(o.pp, a) + Math.pow(o.pn, a) + Math.pow(o.np, a) + Math.pow(o.nn, a);
+      out.masked = out.allAgree - both;
+      out.maskedShare = out.masked / out.allAgree;
+    } else {
+      out.opposite = 0; out.allAgreeTrue = 1; out.masked = 0; out.maskedShare = 0;
+    }
+    if (k > 1) {
+      const d1 = a - 1, d2 = 2 * a * (k - 1);
+      const theta = 1 + k * sigmaInt * sigmaInt;
+      out.interactionPower = 1 - pf(qf(0.95, d1, d2) / theta, d1, d2);
+      out.interactionZero = pf(1 / theta, d1, d2);
+    } else {
+      out.interactionPower = NaN; out.interactionZero = NaN;
+    }
+    out.bound = Math.pow(0.05, 1 / a);
+    return out;
+  }
+
+  function pairedDonorsRequired(k, beta, sigmaInt, target, nMax) {
+    target = target || 0.8; nMax = nMax || 2000;
+    const sdObs = Math.sqrt(2 * sigmaInt * sigmaInt + 2 / k);
+    for (let a = 2; a <= nMax; a++) {
+      if (tPower(beta * Math.sqrt(a) / sdObs, a - 1) >= target) return a;
+    }
+    return null;
+  }
+
+  function iccPilot(n, k, icc) {
+    const d1 = n - 1, d2 = n * (k - 1);
+    const theta = 1 + k * icc / (1 - icc);
+    const fcrit = qf(0.95, d1, d2);
+    const est = function (f) { return Math.max(0, (f - 1) / (f + k - 1)); };
+    const power = 1 - pf(fcrit / theta, d1, d2);
+    return {
+      power: power,
+      zero: pf(1 / theta, d1, d2),
+      smallestSignificant: est(fcrit),
+      lower: est(theta * qf(0.025, d1, d2)),
+      median: est(theta * qf(0.5, d1, d2)),
+      upper: est(theta * qf(0.975, d1, d2)),
+      medianSignificant: est(theta * qf(1 - power / 2, d1, d2))
+    };
+  }
+
+  return {
+    pnorm: pnorm, pt: pt, qt: qt, pf: pf, qf: qf,
+    tPower: tPower, tExaggeration: tExaggeration,
+    between: between, betweenDonorsRequired: betweenDonorsRequired,
+    naiveFpr: naiveFpr, replicates: replicates, carriers: carriers,
+    oneLine: oneLine, unitsRequired: unitsRequired,
+    paired: paired, pairedDonorsRequired: pairedDonorsRequired,
+    iccPilot: iccPilot
+  };
+})();
+
+</script>
+<script>
+(function () {
+  const $ = function (id) { return document.getElementById(id); };
+
+  const BETWEEN = [
+    { id: "organoid", label: "Cerebral organoids, protein (DIA)", source: "This study", lines: 5, sd: 0.469, icc: 0.6231, k: 6, note: "Within diagnosis, from five lines. The SD combines the between-line SD of 0.373 and the within-line SD of 0.284." },
+    { id: "ipsc-prot", label: "iPSCs, protein (TMT)", source: "Mirauta 2020", lines: 151, sd: 0.236, icc: 0.1001, k: 6, note: "ICC within TMT batch." },
+    { id: "ipsc-rna-m", label: "iPSCs, RNA-seq", source: "Mirauta 2020", lines: 151, sd: 0.216, icc: 0.3485, k: 6, note: "ICC within batch." },
+    { id: "ipsc-rna-k", label: "iPSCs, RNA-seq", source: "Kilpinen 2017", lines: 129, sd: 0.404, icc: 0.1869, k: 6, note: "" },
+    { id: "ipsc-rna-c", label: "iPSCs, RNA-seq", source: "Carcamo-Orive 2017", lines: 101, sd: 0.319, icc: 0.519, k: 6, note: "ICC within RNA harvest date." },
+    { id: "macro", label: "Macrophages, RNA-seq", source: "Alasoo 2018", lines: 84, sd: 0.279, icc: null, k: 6, note: "ICC not measured in this dataset. The value entered is kept." },
+    { id: "cardio", label: "Cardiomyocytes, RNA-seq", source: "Knowles 2018", lines: 41, sd: 0.314, icc: null, k: 6, note: "ICC not measured in this dataset. The value entered is kept." },
+    { id: "sensory", label: "Sensory neurons, RNA-seq", source: "Schwartzentruber 2018", lines: 102, sd: 0.547, icc: null, k: 6, note: "ICC not measured in this dataset. The value entered is kept." },
+    { id: "ineuron", label: "iNeurons, protein (label-free)", source: "This study", lines: 40, sd: 0.453, icc: null, k: 1, note: "One sample per line, so the ICC does not enter." },
+    { id: "iastro", label: "iAstrocytes, protein (TMT)", source: "This study", lines: 44, sd: 0.156, icc: null, k: 1, note: "One sample per line, so the ICC does not enter." },
+    { id: "cortex", label: "Human cortex, protein (TMT)", source: "AMP-AD Diverse Cohorts, frontal cortex", lines: 814, sd: 0.161, icc: null, k: 1, note: "One sample per donor, so the ICC does not enter." }
+  ];
+  const WITHIN = [
+    { id: "organoid", label: "Cerebral organoids, protein (DIA)", source: "This study", lines: 5, sd: 0.284 },
+    { id: "load2", label: "Mouse brain, protein (TMT), LOAD2", source: "MODEL-AD", lines: 107, sd: 0.084 },
+    { id: "peng", label: "Mouse brain, protein (TMT), 5xFAD cohort", source: "Peng", lines: 62, sd: 0.070 }
+  ];
+  const INTERACTION = [
+    { id: "ifng", label: "Macrophages, interferon-gamma (0.40)", value: 0.40 },
+    { id: "salm", label: "Macrophages, Salmonella (0.67)", value: 0.67 },
+    { id: "none", label: "All donors respond alike (0)", value: 0 }
+  ];
+
+  function pct(x) {
+    if (x === null || !isFinite(x)) return "n/a";
+    if (x === 0) return "0%";
+    if (x < 0.005) return "<1%";
+    if (x > 0.995) return ">99%";
+    return Math.round(x * 100) + "%";
+  }
+  function fold(x) {
+    if (!isFinite(x)) return "n/a";
+    if (x >= 100) return x.toFixed(0);
+    if (x >= 10) return x.toFixed(1);
+    return x.toFixed(2);
+  }
+  function times(x) { return isFinite(x) ? x.toFixed(x >= 10 ? 0 : (x >= 2 ? 1 : 2)) : "n/a"; }
+  function count(x) { return x === null ? "more than the largest value tried" : x.toLocaleString("en-AU"); }
+  function read(id, lo, hi, integer) {
+    let v = parseFloat($(id).value);
+    if (!isFinite(v)) return NaN;
+    if (integer) v = Math.round(v);
+    return Math.min(hi, Math.max(lo, v));
+  }
+  function set(id, v, digits) { $(id).value = (+v).toFixed(digits); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+  function renderResults(id, rows) {
+    $(id).innerHTML = rows.map(function (r) {
+      return '<div class="res"><dt>' + esc(r[0]) + '</dt><dd class="val' + (r[3] ? " " + r[3] : "") + '">' + esc(r[1]) +
+        '</dd><dd class="note">' + esc(r[2]) + "</dd></div>";
+    }).join("");
+  }
+  function renderTable(id, caption, head, rows, mine) {
+    let h = "<caption>" + esc(caption) + "</caption><thead><tr>" +
+      head.map(function (c) { return '<th scope="col">' + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>";
+    rows.forEach(function (r) {
+      h += "<tr" + (r.key === mine ? ' class="mine"' : "") + ">" + r.cells.map(function (c) {
+        const low = typeof c === "object";
+        return "<td" + (low && c.low ? ' class="low"' : "") + ">" + esc(low ? c.text : c) + "</td>";
+      }).join("") + "</tr>";
+    });
+    $(id).innerHTML = h + "</tbody>";
+  }
+  function sizes(base, mine) {
+    const s = base.slice();
+    if (s.indexOf(mine) < 0) s.push(mine);
+    return s.sort(function (a, b) { return a - b; });
+  }
+  function powerCell(p) { return { text: pct(p), low: p < 0.8 }; }
+  function powerClass(p) { return p < 0.8 ? "low" : "ok"; }
+
+  function link(prefix, sdOf) {
+    const state = { anchor: "d" };
+    function sync() {
+      const sd = sdOf();
+      if (!(sd > 0)) return;
+      if (state.anchor === "d") {
+        const d = parseFloat($(prefix + "-d").value);
+        if (d > 0) set(prefix + "-fc", Math.pow(2, d * sd), 3);
+      } else {
+        const f = parseFloat($(prefix + "-fc").value);
+        if (f > 1) set(prefix + "-d", Math.log2(f) / sd, 3);
+      }
+    }
+    $(prefix + "-d").addEventListener("input", function () { state.anchor = "d"; sync(); });
+    $(prefix + "-fc").addEventListener("input", function () { state.anchor = "fc"; sync(); });
+    return { sync: sync, state: state };
+  }
+
+  function fill(id, items, label) {
+    $(id).innerHTML = items.map(function (p) {
+      return '<option value="' + p.id + '">' + esc(label(p)) + "</option>";
+    }).join("") + '<option value="custom">Your own values</option>';
+  }
+  function withSource(p) { return p.label + ", " + p.source; }
+
+  fill("a-preset", WITHIN, withSource);
+  fill("b-preset", WITHIN, withSource);
+  fill("c-preset", BETWEEN, withSource);
+  fill("b-int-preset", INTERACTION, function (p) { return p.label; });
+
+  const linkA = link("a", function () { return read("a-sd", 0.001, 100); });
+  const linkB = link("b", function () { return read("b-sd", 0.001, 100); });
+  const linkC = link("c", function () { return read("c-sd", 0.001, 100); });
+  linkA.state.anchor = "fc"; linkB.state.anchor = "fc";
+
+  function updateWithin() {
+    linkA.sync();
+    const sd = read("a-sd", 0.001, 100), n = read("a-n", 2, 20000, true), d = read("a-d", 0.001, 1000);
+    if (![sd, n, d].every(isFinite)) return;
+    const fc = Math.pow(2, d * sd);
+    const r = Calc.oneLine(n, d);
+    renderResults("a-results", [
+      ["Power", pct(r.power), "Chance that a true " + fold(fc) + "-fold change reaches p < 0.05 with " + n + " units per arm.", powerClass(r.power)],
+      ["Smallest fold change detected", fold(Math.pow(2, r.mde * sd)), "Detected with 80% power, equal to " + r.mde.toFixed(2) + " SD."],
+      ["Units per arm for 80% power", count(Calc.unitsRequired(d)), "At a " + fold(fc) + "-fold change and this SD."],
+      ["Fold change reported when significant", fold(Math.pow(2, r.exaggeration * d * sd)), "Median significant estimate. The true value is " + fold(fc) + ". On the log scale significant results overstate the effect " + times(r.exaggeration) + " times."],
+      ["Significant results with the wrong sign", pct(r.signError), "Share of significant results that point the wrong way."]
+    ]);
+    renderTable("a-table", "The same comparison at other sizes",
+      ["Units per arm", "Power", "Smallest fold change", "Reported when significant"],
+      sizes([3, 5, 10, 20, 50], n).map(function (m) {
+        const q = Calc.oneLine(m, d);
+        return { key: m, cells: [String(m), powerCell(q.power), fold(Math.pow(2, q.mde * sd)), fold(Math.pow(2, q.exaggeration * d * sd))] };
+      }), n);
+  }
+
+  function updatePaired() {
+    linkB.sync();
+    const sd = read("b-sd", 0.001, 100), a = read("b-a", 2, 2000, true), k = read("b-k", 1, 1000, true);
+    const d = read("b-d", 0.001, 1000), s = read("b-int", 0, 100);
+    if (![sd, a, k, d, s].every(isFinite)) return;
+    const fc = Math.pow(2, d * sd);
+    const r = Calc.paired(a, k, d, s);
+    const rows = [
+      ["Power for the mean effect", pct(r.power), "Chance that a mean " + fold(fc) + "-fold change reaches p < 0.05 when tested against its variation between donors.", powerClass(r.power)],
+      ["Smallest fold change detected", fold(Math.pow(2, r.mde * sd)), "Detected with 80% power, equal to " + r.mde.toFixed(2) + " replicate SDs."],
+      ["Donors for 80% power", count(Calc.pairedDonorsRequired(k, d, s)), "At this effect, replicate number and variation in response."],
+      ["Fold change reported when significant", fold(Math.pow(2, r.exaggeration * d * sd)), "Median significant estimate. The true mean is " + fold(fc) + ". On the log scale significant results overstate it " + times(r.exaggeration) + " times."],
+      ["People who respond against the mean", pct(r.opposite), "Share of the population whose true response has the opposite sign, given the effect and the variation between donors."],
+      ["All " + a + " donors agree", pct(r.allAgree), "Chance that every observed donor effect has the same sign."],
+      ["Unanimous panels hiding an opposite donor", pct(r.maskedShare), "Share of panels in full agreement that include a donor whose true response goes the other way."]
+    ];
+    if (k > 1) {
+      rows.push(["Variation in response detected", pct(r.interactionPower), "Chance that the donor-by-treatment test reaches p < 0.05. The variance is estimated as zero in " + pct(r.interactionZero) + " of studies."]);
+    }
+    rows.push(["What agreement shows", "at least " + pct(r.bound), "If all " + a + " donors agree, this is the share of people shown to respond in that direction with 95% confidence."]);
+    renderResults("b-results", rows);
+    renderTable("b-table", "The same design with other numbers of donors",
+      ["Donors", "Power", "Smallest fold change", "Reported when significant", "All agree", "Hiding an opposite donor", "Variation detected", "Agreement shows at least"],
+      sizes([3, 5, 8, 12, 20], a).map(function (m) {
+        const q = Calc.paired(m, k, d, s);
+        return { key: m, cells: [String(m), powerCell(q.power), fold(Math.pow(2, q.mde * sd)), fold(Math.pow(2, q.exaggeration * d * sd)),
+          pct(q.allAgree), pct(q.maskedShare), k > 1 ? pct(q.interactionPower) : "n/a", pct(q.bound)] };
+      }), a);
+  }
+
+  function updateBetween() {
+    linkC.sync();
+    const sd = read("c-sd", 0.001, 100), icc = read("c-icc", 0, 99) / 100;
+    const n = read("c-n", 2, 5000, true), k = read("c-k", 1, 1000, true);
+    const d = read("c-d", 0.001, 1000), maf = read("c-maf", 0.1, 50) / 100;
+    if (![sd, icc, n, k, d, maf].every(isFinite)) return;
+    const fc = Math.pow(2, d * sd);
+    const r = Calc.between(n, k, icc, d);
+    const car = Calc.carriers(maf, n);
+    const rows = [
+      ["Power", pct(r.power), "Chance that a true " + fold(fc) + "-fold change (" + d.toFixed(2) + " SD) reaches p < 0.05 with donors as the unit.", powerClass(r.power)],
+      ["Smallest fold change detected", fold(Math.pow(2, r.mde * sd)), "Detected with 80% power, equal to " + r.mde.toFixed(2) + " SD."],
+      ["Donors per group for 80% power", count(Calc.betweenDonorsRequired(k, icc, d)), "At this effect, ICC and number of replicates."],
+      ["Fold change reported when significant", fold(Math.pow(2, r.exaggeration * d * sd)), "Median significant estimate. The true value is " + fold(fc) + ". On the log scale significant results overstate the effect " + times(r.exaggeration) + " times."],
+      ["Significant results with the wrong sign", pct(r.signError), "Share of significant results that point the wrong way."]
+    ];
+    if (k > 1) {
+      const rep = Calc.replicates(k, icc);
+      rows.push(["Worth of the replicates", rep.worth.toFixed(1) + " of " + k, "Independent observations per donor." + (icc > 0 ? " No number of replicates is worth more than " + rep.ceiling.toFixed(1) + "." : "")]);
+      rows.push(["False positives if replicates count as independent", pct(Calc.naiveFpr(n, k, icc)), "A t-test on all " + (n * k) + " samples per group when there is no effect, at a nominal 5%."]);
+    }
+    rows.push(["No carrier in a group", pct(car.none), "Chance that none of the " + n + " donors in a group carries a variant with allele frequency " + (maf * 100) + "%. At least two carry it in " + pct(car.atLeastTwo) + " of groups."]);
+    renderResults("c-results", rows);
+    renderTable("c-table", "The same contrast with other numbers of donors",
+      ["Donors per group", "Power", "Smallest fold change", "Reported when significant", "Wrong sign", "No carrier in a group"],
+      sizes([3, 5, 10, 20, 50], n).map(function (m) {
+        const q = Calc.between(m, k, icc, d);
+        return { key: m, cells: [String(m), powerCell(q.power), fold(Math.pow(2, q.mde * sd)), fold(Math.pow(2, q.exaggeration * d * sd)),
+          pct(q.signError), pct(Calc.carriers(maf, m).none)] };
+      }), n);
+  }
+
+  function updatePilot() {
+    const n = read("d-n", 2, 2000, true), k = read("d-k", 2, 1000, true), icc = read("d-icc", 1, 99) / 100;
+    if (![n, k, icc].every(isFinite)) return;
+    const r = Calc.iccPilot(n, k, icc);
+    renderResults("d-results", [
+      ["Power to detect donor variance", pct(r.power), "Chance that the F test for a donor effect reaches p < 0.05.", powerClass(r.power)],
+      ["Estimates of exactly zero", pct(r.zero), "Share of studies in which the estimated ICC is zero although the true value is " + pct(icc) + "."],
+      ["Range of the estimate", pct(r.lower) + " to " + pct(r.upper), "The central 95% of estimated ICCs."],
+      ["Smallest estimate that can be significant", pct(r.smallestSignificant), "An ICC below this value cannot reach p < 0.05 with this design."],
+      ["Median significant estimate", pct(r.medianSignificant), times(r.medianSignificant / icc) + " times the true value."]
+    ]);
+    renderTable("d-table", "The same pilot with other numbers of donors",
+      ["Donors", "Power", "Estimates of zero", "Range of the estimate", "Median significant estimate"],
+      sizes([3, 5, 10, 20, 50], n).map(function (m) {
+        const q = Calc.iccPilot(m, k, icc);
+        return { key: m, cells: [String(m), powerCell(q.power), pct(q.zero), pct(q.lower) + " to " + pct(q.upper), pct(q.medianSignificant)] };
+      }), n);
+  }
+
+  function applyPreset(selectId, items, apply) {
+    const p = items.filter(function (x) { return x.id === $(selectId).value; })[0];
+    if (p) apply(p);
+  }
+  $("a-preset").addEventListener("change", function () {
+    applyPreset("a-preset", WITHIN, function (p) { set("a-sd", p.sd, 3); });
+    updateWithin();
+  });
+  $("b-preset").addEventListener("change", function () {
+    applyPreset("b-preset", WITHIN, function (p) { set("b-sd", p.sd, 3); });
+    updatePaired();
+  });
+  $("b-int-preset").addEventListener("change", function () {
+    applyPreset("b-int-preset", INTERACTION, function (p) { set("b-int", p.value, 2); });
+    updatePaired();
+  });
+  function betweenPreset() {
+    $("c-preset-note").textContent = "";
+    applyPreset("c-preset", BETWEEN, function (p) {
+      set("c-sd", p.sd, 3);
+      if (p.icc !== null) set("c-icc", p.icc * 100, 1);
+      set("c-k", p.k, 0);
+      $("c-preset-note").textContent = p.note;
+    });
+  }
+  $("c-preset").addEventListener("change", function () { betweenPreset(); updateBetween(); });
+  $("c-q-median").addEventListener("click", function () { linkC.state.anchor = "d"; set("c-d", 0.3475, 4); updateBetween(); });
+  $("c-q-top").addEventListener("click", function () { linkC.state.anchor = "d"; set("c-d", 0.7344, 4); updateBetween(); });
+
+  function custom(selectId, ids) {
+    ids.forEach(function (id) {
+      $(id).addEventListener("input", function () { $(selectId).value = "custom"; if (selectId === "c-preset") $("c-preset-note").textContent = ""; });
+    });
+  }
+  custom("a-preset", ["a-sd"]);
+  custom("b-preset", ["b-sd"]);
+  custom("b-int-preset", ["b-int"]);
+  custom("c-preset", ["c-sd"]);
+
+  $("form-within").addEventListener("input", updateWithin);
+  $("form-paired").addEventListener("input", updatePaired);
+  $("form-between").addEventListener("input", updateBetween);
+  $("form-pilot").addEventListener("input", updatePilot);
+
+  const src = [];
+  BETWEEN.forEach(function (p) {
+    src.push({ cells: [p.label, p.source, String(p.lines), p.sd.toFixed(3), p.icc === null ? "" : pct(p.icc), "SD of one sample across lines. " + p.note] });
+  });
+  WITHIN.forEach(function (p) {
+    src.push({ cells: [p.label, p.source, String(p.lines), p.sd.toFixed(3), "", "SD of one unit within a genome."] });
+  });
+  renderTable("src-table", "Measured values offered in the calculations",
+    ["Material and assay", "Source", "Lines, donors or animals", "SD (log2)", "ICC", "Notes"], src, null);
+
+  const TABS = ["within", "paired", "between", "pilot"];
+  function show(tab, scroll) {
+    TABS.forEach(function (t) {
+      $("tab-" + t).setAttribute("aria-selected", t === tab ? "true" : "false");
+      $("panel-" + t).hidden = t !== tab;
+    });
+    if (scroll) $("calculator").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  TABS.forEach(function (t) {
+    $("tab-" + t).addEventListener("click", function () {
+      show(t, false);
+      try { history.replaceState(null, "", "#" + t); } catch (e) { /* hash is a convenience */ }
+    });
+  });
+  function fromHash(scroll) {
+    const h = location.hash.replace("#", "");
+    if (TABS.indexOf(h) >= 0) show(h, scroll);
+  }
+  window.addEventListener("hashchange", function () { fromHash(true); });
+
+  set("a-fc", 1.2, 2); set("b-fc", 1.22, 2);
+  betweenPreset();
+  set("c-d", 0.7344, 4);
+  updateWithin(); updatePaired(); updateBetween(); updatePilot();
+  fromHash(false);
+})();
+
+</script>
+</body>
+</html>

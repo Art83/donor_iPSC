@@ -1,6 +1,6 @@
 "parameter","feeds","dataset","cell_type","assay","condition","value","lower","upper","range","n_donors"
-"donor_icc","01 02 03 05","Mirauta 2020","iPSCs","proteomics","lines grouped by donor, batch ignored",0.4317,0.3078,0.5517,"quartiles across features",51
-"donor_icc","01 02 03 05","Mirauta 2020","iPSCs","proteomics","donor within TMT batch",0.3485,0.2179,0.4762,"quartiles across features",40
+"donor_icc","01 02 03 05","Mirauta 2020","iPSCs","RNA-seq","lines grouped by donor, batch ignored",0.4317,0.3078,0.5517,"quartiles across features",51
+"donor_icc","01 02 03 05","Mirauta 2020","iPSCs","RNA-seq","donor within proteomics batch",0.3485,0.2179,0.4762,"quartiles across features",40
 "donor_icc","01 02 03 05","Kilpinen 2017","iPSCs","expression array","lines grouped by donor, batch ignored",0.7261,0.6479,0.8078,"quartiles across features",165
 "donor_icc","01 02 03 05","Kilpinen 2017","iPSCs","expression array","donor within array chip",0.3801,0.2693,0.4819,"quartiles across features",84
 "donor_icc","01 02 03 05","Kilpinen 2017","iPSCs","RNA-seq","lines grouped by donor, batch ignored",0.1869,0.08588,0.2813,"quartiles across features",53
@@ -8,14 +8,19 @@
 "donor_icc","01 02 03 05","Carcamo-Orive 2017","iPSCs","RNA-seq","donor within sequencing batch",0.5938,0.5197,0.6642,"quartiles across features",100
 "donor_icc","01 02 03 05","Carcamo-Orive 2017","iPSCs","RNA-seq","donor within reprogramming batch",0.617,0.5361,0.6864,"quartiles across features",98
 "donor_icc","01 02 03 05","Carcamo-Orive 2017","iPSCs","RNA-seq","donor within RNA harvest date",0.519,0.4167,0.6193,"quartiles across features",41
-"control_icc","01","Mirauta 2020","iPSCs","proteomics","control: unrelated lines in the same TMT batch",0.1287,0.08469,0.1601,"lowest and highest median across pairings",NA
-"control_icc","01","Mirauta 2020","iPSCs","proteomics","control: unrelated lines grouped at random",0.000161,0,0.04351,"lowest and highest median across pairings",NA
+"donor_icc","01 02 03 05","Mirauta 2020","iPSCs","proteomics","lines grouped by donor, batch ignored",0.07012,0,0.1974,"quartiles across features",51
+"donor_icc","01 02 03 05","Mirauta 2020","iPSCs","proteomics","donor within TMT batch",0.1001,0,0.2496,"quartiles across features",40
+"control_icc","01","Mirauta 2020","iPSCs","RNA-seq","control: unrelated lines in the same proteomics batch",0.1287,0.08469,0.1601,"lowest and highest median across pairings",NA
+"control_icc","01","Mirauta 2020","iPSCs","RNA-seq","control: unrelated lines grouped at random",0.000161,0,0.04351,"lowest and highest median across pairings",NA
 "control_icc","01","Kilpinen 2017","iPSCs","expression array","control: unrelated lines in the same array chip",0.5615,0.542,0.6116,"lowest and highest median across pairings",NA
 "control_icc","01","Kilpinen 2017","iPSCs","expression array","control: unrelated lines grouped at random",0,0,0.01376,"lowest and highest median across pairings",NA
 "control_icc","01","Kilpinen 2017","iPSCs","RNA-seq","control: unrelated lines grouped at random",0,0,0.07702,"lowest and highest median across pairings",NA
 "control_icc","01","Carcamo-Orive 2017","iPSCs","RNA-seq","control: unrelated lines in the same sequencing batch",0.2442,0.2189,0.2715,"lowest and highest median across pairings",NA
 "control_icc","01","Carcamo-Orive 2017","iPSCs","RNA-seq","control: unrelated lines grouped at random",0.002238,0,0.03833,"lowest and highest median across pairings",NA
-"line_sd_log2","05","Mirauta 2020","iPSCs","proteomics","log2 abundance",0.2161,0.178,0.2732,"quartiles across features",151
+"control_icc","01","Mirauta 2020","iPSCs","proteomics","control: unrelated lines in the same TMT batch",0,0,0,"lowest and highest median across pairings",NA
+"control_icc","01","Mirauta 2020","iPSCs","proteomics","control: unrelated lines grouped at random",0,0,0.01903,"lowest and highest median across pairings",NA
+"line_sd_log2","05","Mirauta 2020","iPSCs","RNA-seq","log2 expression",0.2161,0.178,0.2732,"quartiles across features",151
+"line_sd_log2","05","Mirauta 2020","iPSCs","proteomics","log2 intensity",0.2361,0.1828,0.3104,"quartiles across features",151
 "line_sd_log2","05","Kilpinen 2017","iPSCs","expression array","log2 intensity",0.3781,0.3122,0.4831,"quartiles across features",232
 "line_sd_log2","05","Kilpinen 2017","iPSCs","RNA-seq","log2 TPM",0.4042,0.3187,0.517,"quartiles across features",129
 "line_sd_log2","05","Carcamo-Orive 2017","iPSCs","RNA-seq","log2 CPM",0.3193,0.2563,0.4124,"quartiles across features",101

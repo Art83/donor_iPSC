@@ -19,7 +19,12 @@
 #   - Cuomo et al., Nat Commun, 2020 (125 donors, scRNA-seq endoderm):
 #       dynamic eQTLs during differentiation, donor effects on cell composition.
 #
-# Empirically-grounded ICC range (based on Kilpinen) used: 0.05, 0.10, 0.20, 0.30, 0.50
+# ICC grid, set on values measured in scripts 00 and 07:
+#   0.10  iPSC protein, lines of one donor (Mirauta)
+#   0.20  iPSC RNA-seq, lines of one donor (Kilpinen)
+#   0.35  iPSC RNA within batch (Mirauta, Kilpinen arrays)
+#   0.50  iPSC RNA within batch (Carcamo-Orive, 0.52 to 0.62)
+#   0.65  organoid protein, organoids of one line (0.62 to 0.68)
 #
 # Uses one-way and two-way ANOVA decompositions (exact F-tests, no iterative
 # optimisation, no singular fits, lme4 was attempted but it struggles due to singularity). For the batch-confounding analysis, 
@@ -39,7 +44,7 @@ library(scales)
 set.seed(42)
 
 # Empirically-grounded ICC values (see header citations)
-TRUE_ICCS <- c(0.05, 0.10, 0.20, 0.30, 0.50)
+TRUE_ICCS <- c(0.10, 0.20, 0.35, 0.50, 0.65)
 
 # Donor sample sizes spanning typical to aspirational
 N_DONORS <- c(2, 3, 5, 10, 20, 50)
@@ -67,11 +72,11 @@ palette_n <- c(
 )
 
 palette_icc <- c(
-  "5%" = "#BFDBFE",
-  "10%" = "#93C5FD",
-  "20%" = "#3B82F6",
-  "30%" = "#1D4ED8",
-  "50%" = "#1E3A5F"
+  "10%" = "#BFDBFE",
+  "20%" = "#93C5FD",
+  "35%" = "#3B82F6",
+  "50%" = "#1D4ED8",
+  "65%" = "#1E3A5F"
 )
 
 # --- Theme for publication ---
@@ -609,7 +614,7 @@ pS4 <- ggplot(sens_fig_data, aes(y = scenario_label, color = n_label)) +
 
 
 
-tiff("pics/figS_simulation_sensitivity.tiff", units = "in", res = 300, width = 12, height = 6)
+tiff("pics/figS_simulation_sensitivity.tiff", units = "in", res = 300, width = 12, height = 6,compression = "lzw")
 print(pS4)
 dev.off()
 
@@ -774,7 +779,7 @@ pS5 <- ggplot(clone_fig_data, aes(x = n_factor, color = design_label)) +
   theme_pub
 
 
-tiff("pics/figS_donors.tiff", units = "in", res = 300, width = 7, height = 5)
+tiff("pics/figS_donors.tiff", units = "in", res = 300, width = 7, height = 5,compression = "lzw")
 print(pS5)
 dev.off()
 write.csv(clone_results, "tables/tableS5_clone_level.csv", row.names = FALSE)
@@ -815,16 +820,16 @@ p1 <- ggplot(fig1_data, aes(x = n_donors, y = power, color = icc_label)) +
   theme_pub
 
 
-tiff("../pics/fig1_power_donor_level.tiff", units = "in", res = 300, width = 6, height = 5)
+tiff("pics/fig1_power_donor_level.tiff", units = "in", res = 300, width = 6, height = 5,compression = "lzw")
 print(p1)
 dev.off()
 
 
 
 # ---------- FIGURE 2: ICC estimate distributions ----------
-# Show distributions at THREE representative ICCs: 0.05, 0.20, 0.50
+# Show distributions at THREE representative ICCs: 0.10, 0.35, 0.65
 
-fig2_iccs <- c(0.05, 0.20, 0.50)
+fig2_iccs <- c(0.10, 0.35, 0.65)
 
 icc_dist_data <- power_results %>%
   filter(true_icc %in% fig2_iccs) %>%
@@ -862,7 +867,7 @@ p2 <- ggplot(icc_dist_data,
         axis.text.x = element_text(size = 9),
         strip.text.y = element_text(size = 9))
 
-tiff("../pics/fig2_distribution_donor_level.tiff", units = "in", res = 300, width = 7.5, height = 5)
+tiff("pics/fig2_distribution_donor_level.tiff", units = "in", res = 300, width = 7.5, height = 5,compression = "lzw")
 print(p2)
 dev.off()
 
@@ -871,11 +876,11 @@ dev.off()
 # ---------- FIGURE 3: Type M Error (Exaggeration) ----------
 
 p3_data <- type_m_results %>%
-  filter(true_icc %in% c(0.05, 0.10, 0.20, 0.30)) %>%
+  filter(true_icc %in% c(0.10, 0.20, 0.35, 0.50)) %>%
   mutate(
     icc_label = factor(paste0("True ICC = ", true_icc * 100, "%"),
                        levels = paste0("True ICC = ",
-                                       c(5, 10, 20, 30), "%"))
+                                       c(10, 20, 35, 50), "%"))
   )
 
 p3 <- ggplot(p3_data, aes(x = n_donors, y = type_m_median,
@@ -899,8 +904,9 @@ p3 <- ggplot(p3_data, aes(x = n_donors, y = type_m_median,
   ) +
   theme_pub
 
-ggsave("fig3_type_m_error.pdf", p3, width = 10, height = 6, dpi = 300)
-ggsave("fig3_type_m_error.png", p3, width = 10, height = 6, dpi = 300)
+tiff("pics/fig3_type_m_error.tiff", units = "in", res = 300, width = 10, height = 6, compression = "lzw")
+print(p3)
+dev.off()
 
 
 # ---------- FIGURE 4: False Reassurance ----------
@@ -951,7 +957,7 @@ p4 <- ggplot(nonsig_data %>% filter(n_donors <= 10),
   theme_pub +
   theme(legend.position = "none")
 
-tiff("../pics/fig4_false_reassurance.tiff", units = "in", res = 300, width = 5, height = 5)
+tiff("pics/fig4_false_reassurance.tiff", units = "in", res = 300, width = 5, height = 5,compression = "lzw")
 print(p4)
 dev.off()
 
@@ -1016,7 +1022,7 @@ p5 <- p5a / p5b + plot_annotation(
   theme = theme(plot.title = element_text(face = "bold", size = 16))
 )
 
-tiff("../pics/fig5a_precision_donor_ICC.tiff", units = "in", res = 300, width = 6, height = 5)
+tiff("pics/fig5a_precision_donor_ICC.tiff", units = "in", res = 300, width = 6, height = 5,compression = "lzw")
 print(p5a)
 dev.off()
 
@@ -1128,7 +1134,9 @@ p6 <- p6a / p6b + plot_annotation(
   theme = theme(plot.title = element_text(face = "bold", size = 15))
 )
 
-ggsave("fig6_batch_confounding.pdf", p6, width = 12, height = 12, dpi = 300)
+tiff("pics/fig6_batch_confounding.tiff", units = "in", res = 300, width = 12, height = 12, compression = "lzw")
+print(p6)
+dev.off()
 
 
 
@@ -1177,7 +1185,7 @@ p7 <- ggplot(p7_data,
         strip.text.x = element_text(size=9))
 
 
-tiff("../pics/fig7_bayesian_ICC.tiff", units = "in", res = 300, width = 7, height = 5)
+tiff("pics/fig7_bayesian_ICC.tiff", units = "in", res = 300, width = 7, height = 5,compression = "lzw")
 print(p7)
 dev.off()
 
@@ -1218,7 +1226,7 @@ p8 <- ggplot(heatmap_data, aes(x = icc_label, y = n_label, fill = power)) +
 
 
 
-tiff("../pics/fig8_power_heatmap.tiff", units = "in", res = 300, width = 6, height = 5)
+tiff("pics/fig8_power_heatmap.tiff", units = "in", res = 300, width = 6, height = 5,compression = "lzw")
 print(p8)
 dev.off()
 

@@ -1,7 +1,6 @@
 # ==============================================================================
-# 00_empirical_specs.R
 #
-# Draws the specifications for the simulations from published iPSC datasets.
+# Pulling the specifications for the simulations from published iPSC datasets.
 # So scripts 01 to 05 use empirical specs inputs (donor ICC, effect scale, interaction SD) rather than 
 # made up numbers
 # Terms
@@ -721,7 +720,7 @@ write.csv(knowles_dose_pairing,
           file.path(TABLES_DIR, "ext_knowles_dose_pairing.csv"), row.names = FALSE)
 
 interaction_by_effect <- do.call(rbind, lapply(partA, `[[`, "summary"))
-interaction_per_gene  <- do.call(rbind, lapply(partA, `[[`, "genes"))
+interaction_per_gene <- do.call(rbind, lapply(partA, `[[`, "genes"))
 
 write.csv(interaction_by_effect,
           file.path(TABLES_DIR, "ext_interaction_by_effect.csv"), row.names = FALSE)
@@ -746,7 +745,7 @@ spec <- function(parameter, feeds, dataset, cell_type, assay, condition,
 is_control <- grepl("^control", donor_icc$grouping)
 ie <- interaction_by_effect
 ie_cell <- sub("^.*, ", "", ie$dataset)
-ie_set  <- sub(",.*$", "", ie$dataset)
+ie_set <- sub(",.*$", "", ie$dataset)
 ie_cond <- sprintf("%s, batch %s, mean fold change %s", ie$contrast, ie$batch, ie$fc_bin)
 
 empirical_specs <- rbind(

@@ -602,7 +602,6 @@ dev.off()
 cat("\n=== PART H: Measured AD effect sizes ===\n\n")
 
 effects_tbl <- read.csv("tables/effects_summary.csv", stringsAsFactors = FALSE)
-variance_tbl <- read.csv("tables/variance_specs.csv", stringsAsFactors = FALSE)
 ad <- effects_tbl[effects_tbl$contrast == "human: AD vs control", ]
 ad_rna <- effects_tbl[effects_tbl$contrast == "human: AD vs control, RNA", ]
 above_null <- function(r) sqrt(pmax(c(r$median_abs_d^2 - r$null_median^2, r$q90_abs_d^2 - r$null_q90^2), 0))
@@ -616,11 +615,8 @@ MEASURED <- data.frame(
   fc = c(ad$median_fold_change, ad$q90_fold_change, ad_rna$median_fold_change, ad_rna$q90_fold_change),
   stringsAsFactors = FALSE
 )
-ICC_ORGANOID <- variance_tbl$value[variance_tbl$parameter == "line_icc" &
-                                     variance_tbl$condition == "within diagnosis"]
-ICCS_H <- c(ICCS_G, ICC_ORGANOID)
-ICC_LABELS_H <- c(paste0("ICC = ", ICCS_G * 100, "%"),
-                  sprintf("ICC = %.0f%% (organoids)", ICC_ORGANOID * 100))
+ICCS_H <- ICCS_G
+ICC_LABELS_H <- paste0("ICC = ", ICCS_G * 100, "%")
 N_GRID_H <- c(2, 3, 5, 10, 20, 50, 100, 200)
 
 measured_grid <- expand.grid(icc = ICCS_H, n = N_GRID_H, e = seq_len(nrow(MEASURED))) %>%

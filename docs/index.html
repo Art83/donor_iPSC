@@ -71,15 +71,24 @@ svg.route { display: block; width: 100%; min-width: 1000px; height: auto; font-f
 .node-start ~ .t-title, .node-start ~ .t-body { fill: var(--start-ink); }
 .node-rule ~ .t-body { fill: var(--ink-2); }
 .edge { fill: none; stroke: var(--ink-2); stroke-width: 1.6; }
-.edge-dashed { stroke-dasharray: 6 5; stroke: var(--warn); }
+.edge-dashed { stroke-dasharray: 6 5; }
 .arrowhead { fill: var(--ink-2); }
-.arrowhead-dashed { fill: var(--warn); }
+.arrowhead-dashed { fill: var(--ink-2); }
 .edge-label { fill: var(--ink); font-size: 12.5px; font-weight: 600; }
 .edge-label-bg { fill: var(--surface); }
 .band-rule { stroke: var(--line); stroke-width: 1.5; }
 .band-title { fill: var(--ink-2); font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .leaf-link { cursor: pointer; }
 .leaf-link:hover .node, .leaf-link:focus-visible .node { stroke-width: 3; }
+.node-design { fill: var(--surface); stroke: var(--ink-2); }
+.tag-design { fill: var(--ink); }
+.grid-head, .grid-block { fill: var(--bg); }
+.grid-line { fill: none; stroke: var(--line); stroke-width: 1; }
+.grid-line-strong { stroke: var(--ink-2); stroke-width: 1.2; }
+.row-label, .case { fill: var(--ink); font-size: 13.5px; font-weight: 600; }
+.val { fill: var(--ink); font-size: 14.5px; font-weight: 700; }
+.cell-note { fill: var(--ink-2); font-size: 13.5px; }
+.t-note { fill: var(--ink-2); font-size: 12.5px; }
 
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .tab {
@@ -152,195 +161,185 @@ footer { color: var(--ink-2); font-size: 0.85rem; border-top: 1px solid var(--li
 <section aria-labelledby="route-h">
   <h2 id="route-h">The route</h2>
   <div class="route-wrap">
-<svg class="route" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1118.5" role="img" aria-labelledby="route-title route-desc">
-<title id="route-title">Route from the research question to a design</title>
-<desc id="route-desc">A decision tree. Start from the effect size measured in people. If the factor can be applied to a line, compare within one line for a claim about one genetic background, or pair the comparison across donors for a claim about people in general. If the factor belongs to the donor and the causal variant is known, edit it into several lines and pair across donors. If the variant is unknown, the number of donors per group follows from the effect size in SDs across lines.</desc>
+<svg class="route" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1244.5" role="img" aria-labelledby="route-title route-desc">
+<title id="route-title">Route from the research question to a design, with one assessment for every design</title>
+<desc id="route-desc">A decision tree followed by a grid. Start from the size of the effect you expect. If the factor can be applied to a line, compare within one line for a claim about one genetic background, or pair the comparison across donors for a claim about people in general. If the factor belongs to the donor and the causal variant is known, edit it into several lines and pair across donors. If the variant is unknown, compare patient lines with control lines. The grid gives the same nine results for each design at five lines or five organoids per arm, starting with power and continuing with overstatement, wrong direction, false positives, donors who respond against the average, what agreement shows and the chance that no line carries a variant.</desc>
 
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker><marker id="arrowd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead arrowhead-dashed" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<path class="edge" d="M650,121.5 V148.5" marker-end="url(#arrow)"/>
-<path class="edge" d="M520,244.5 V270.5 H290 V295.5" marker-end="url(#arrow)"/>
-<rect class="edge-label-bg" x="301" y="261.5" width="34.9375" height="17"/>
-<text class="edge-label" x="306" y="274.5" text-anchor="start">Yes</text>
-<path class="edge" d="M780,244.5 V270.5 H950 V295.5" marker-end="url(#arrow)"/>
-<rect class="edge-label-bg" x="761.5625000000001" y="261.5" width="177.43749999999991" height="17"/>
-<text class="edge-label" x="934" y="274.5" text-anchor="end">No, it belongs to the donor</text>
-<path class="edge" d="M180,366.5 V392.5 H154 V448.5" marker-end="url(#arrow)"/>
-<rect class="edge-label-bg" x="119" y="400.5" width="112.88499999999999" height="17"/>
-<text class="edge-label" x="124" y="413.5" text-anchor="start">One background</text>
-<path class="edge" d="M390,366.5 V448.5" marker-end="url(#arrow)"/>
-<rect class="edge-label-bg" x="397" y="400.5" width="120.57999999999998" height="17"/>
-<text class="edge-label" x="402" y="413.5" text-anchor="start">People in general</text>
-<path class="edge" d="M820,391.5 V417.5 H542 V448.5" marker-end="url(#arrow)"/>
-<rect class="edge-label-bg" x="604.5862500000001" y="395.5" width="192.82749999999984" height="17"/>
-<text class="edge-label" x="701" y="408.5" text-anchor="middle">Yes, edit it into several lines</text>
-<path class="edge" d="M950,391.5 V448.5" marker-end="url(#arrow)"/>
-<rect class="edge-label-bg" x="957" y="412.5" width="27.2425" height="17"/>
-<text class="edge-label" x="962" y="425.5" text-anchor="start">No</text>
-<path class="edge" d="M780,544.5 V564.5 H738 V583.5" marker-end="url(#arrow)"/>
-<path class="edge" d="M956,544.5 V583.5" marker-end="url(#arrow)"/>
-<path class="edge" d="M1120,544.5 V564.5 H1178 V583.5" marker-end="url(#arrow)"/>
-<path class="edge edge-dashed" d="M1284,630.5 H1294 V200 H898" marker-end="url(#arrowd)"/>
-<rect class="edge-label-bg" x="915" y="160" width="191.9724999999999" height="17"/>
-<text class="edge-label" x="920" y="173" text-anchor="start">Find the target in the cohort,</text>
-<rect class="edge-label-bg" x="915" y="176" width="219.7599999999999" height="17"/>
-<text class="edge-label" x="920" y="189" text-anchor="start">then return with a factor to apply</text>
 <g>
-<rect class="node node-start" x="330" y="14" width="640" height="107.5" rx="6"/>
-<text class="t-title" x="344" y="41">Start from the effect measured in people</text>
-<text class="t-body" x="344" y="67.5">In Alzheimer's disease against control cortex the median protein differs 1.03-fold, the</text>
-<text class="t-body" x="344" y="86">top tenth differ by 1.10-fold or more and 1.7% exceed 1.2-fold. Plan for an effect of this</text>
-<text class="t-body" x="344" y="104.5">size unless your own data show a larger one.</text>
+<rect class="node node-start" x="330" y="16" width="640" height="88" rx="6"/>
+<text class="t-title" x="344" y="43">Start from the size of the effect you expect</text>
+<text class="t-body" x="344" y="69.5">Take it from patient tissue for a disease, or from independent published work for a treatment. If</text>
+<text class="t-body" x="344" y="88">it is unknown, read the smallest change each design can detect in the calculations below.</text>
+</g>
+<path class="edge" d="M650,104 V128" marker-end="url(#arrow)"/>
+<g>
+<rect class="node node-question" x="390" y="132" width="520" height="88" rx="6"/>
+<text class="t-title" x="404" y="159">Can the factor be applied to a line?</text>
+<text class="t-body" x="404" y="185.5">A drug, an edit, an exposure, a knock-down or time in culture can. A</text>
+<text class="t-body" x="404" y="204">diagnosis cannot.</text>
+</g>
+<path class="edge" d="M520,220 V246 H480 V270" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="440.838" y="251" width="32.1616" height="17"/>
+<text class="edge-label" x="468" y="264" text-anchor="end">Yes</text>
+<path class="edge" d="M780,220 V246 H960 V270" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="967" y="251" width="171.286" height="17"/>
+<text class="edge-label" x="972" y="264" text-anchor="start">No, it belongs to the donor</text>
+<g>
+<rect class="node node-question" x="750" y="274" width="420" height="88" rx="6"/>
+<text class="t-title" x="764" y="301">Is the causal variant known?</text>
+<text class="t-body" x="764" y="327.5">Sporadic disease and polygenic risk leave no variant to edit,</text>
+<text class="t-body" x="764" y="346">so an isogenic pair cannot be made.</text>
 </g>
 <g>
-<rect class="node node-question" x="410" y="155.5" width="480" height="89" rx="22"/>
-<text class="t-title" x="424" y="182.5">Can the factor be applied to a line?</text>
-<text class="t-body" x="424" y="209">A drug, an edit, an exposure, a knock-down or time in culture</text>
-<text class="t-body" x="424" y="227.5">can. A diagnosis cannot.</text>
+<rect class="node node-question" x="280" y="274" width="400" height="88" rx="6"/>
+<text class="t-title" x="294" y="301">Is the claim about one genetic background or</text>
+<text class="t-title" x="294" y="321">about people in general?</text>
 </g>
-<g>
-<rect class="node node-question" x="70" y="302.5" width="440" height="64" rx="22"/>
-<text class="t-title" x="84" y="329.5">Is the claim about one genetic background or about</text>
-<text class="t-title" x="84" y="349.5">people in general?</text>
-</g>
-<g>
-<rect class="node node-question" x="730" y="302.5" width="440" height="89" rx="22"/>
-<text class="t-title" x="744" y="329.5">Is the causal variant known?</text>
-<text class="t-body" x="744" y="356">Sporadic disease and polygenic risk leave no variant to</text>
-<text class="t-body" x="744" y="374.5">edit, so an isogenic pair cannot be made.</text>
-</g>
-<a href="#within" class="leaf-link" aria-label="Within one line. Open the calculator for this design.">
-<rect class="node node-leaf" x="16" y="455.5" width="276" height="269.5" rx="6"/>
-<rect class="tag tag-leaf" x="30" y="467.5" width="22" height="20" rx="4"/>
-<text class="tagtext" x="41" y="482.5" text-anchor="middle">A</text>
-<text class="t-title" x="60" y="482.5">Within one line</text>
-<text class="t-body" x="30" y="509">The unit is the organoid or the</text>
-<text class="t-body" x="30" y="527.5">differentiation.</text>
-<text class="t-body" x="30" y="553">Organoid protein varies within a</text>
-<text class="t-body" x="30" y="571.5">line with an SD of 0.28 log2. Ten</text>
-<text class="t-body" x="30" y="590">organoids per arm detect a</text>
-<text class="t-body" x="30" y="608.5">1.30-fold change and twenty detect</text>
-<text class="t-body" x="30" y="627">1.20-fold.</text>
-<text class="t-body" x="30" y="652.5">The result holds for that genome.</text>
-<text class="t-body" x="30" y="671">An edited line needs at least two</text>
-<text class="t-body" x="30" y="689.5">independent clones. An inbred</text>
-<text class="t-body" x="30" y="708">mouse cohort is this design.</text>
+<path class="edge" d="M384,362 V436" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="265.766" y="393" width="111.234" height="17"/>
+<text class="edge-label" x="372" y="406" text-anchor="end">One background</text>
+<path class="edge" d="M620,362 V436" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="497.758" y="393" width="115.242" height="17"/>
+<text class="edge-label" x="608" y="406" text-anchor="end">People in general</text>
+<path class="edge" d="M800,362 V388 H740 V436" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="807" y="399" width="178.743" height="17"/>
+<text class="edge-label" x="812" y="412" text-anchor="start">Yes, edit it into several lines</text>
+<path class="edge" d="M1050,362 V436" marker-end="url(#arrow)"/>
+<rect class="edge-label-bg" x="1057" y="393" width="27.2726" height="17"/>
+<text class="edge-label" x="1062" y="406" text-anchor="start">No</text>
+<a href="#within" class="leaf-link" aria-label="Within one line. Open the calculation for this design.">
+<rect class="node node-design" x="242" y="440" width="284" height="125" rx="6"/>
+<rect class="tag tag-design" x="256" y="452" width="22" height="20" rx="4"/>
+<text class="tagtext" x="267" y="467" text-anchor="middle">A</text>
+<text class="t-title" x="286" y="467">Within one line</text>
+<text class="t-body" x="256" y="493.5">Two arms of one line, with the organoid</text>
+<text class="t-body" x="256" y="512">or the differentiation as the unit. An</text>
+<text class="t-body" x="256" y="530.5">inbred mouse cohort is this design. The</text>
+<text class="t-body" x="256" y="549">result holds for that genome.</text>
 </a>
-<a href="#paired" class="leaf-link" aria-label="Paired across donors. Open the calculator for this design.">
-<rect class="node node-leaf" x="312" y="455.5" width="290" height="269.5" rx="6"/>
-<rect class="tag tag-leaf" x="326" y="467.5" width="22" height="20" rx="4"/>
-<text class="tagtext" x="337" y="482.5" text-anchor="middle">B</text>
-<text class="t-title" x="356" y="482.5">Paired across donors</text>
-<text class="t-body" x="326" y="509">Every line receives both arms. The</text>
-<text class="t-body" x="326" y="527.5">mean effect is tested against the</text>
-<text class="t-body" x="326" y="546">variation in response between</text>
-<text class="t-body" x="326" y="564.5">donors.</text>
-<text class="t-body" x="326" y="590">Eight donors give 57 to 81% power at</text>
-<text class="t-body" x="326" y="608.5">1.22-fold and 89 to 99% at 1.34-fold.</text>
-<text class="t-body" x="326" y="634">Report the mean and its spread.</text>
-<text class="t-body" x="326" y="652.5">Agreement of three lines shows at</text>
-<text class="t-body" x="326" y="671">95% confidence that at least 37% of</text>
-<text class="t-body" x="326" y="689.5">people respond that way. Five lines</text>
-<text class="t-body" x="326" y="708">show 55% and fourteen show 80%.</text>
+<a href="#paired" class="leaf-link" aria-label="Paired across donors. Open the calculation for this design.">
+<rect class="node node-design" x="538" y="440" width="284" height="125" rx="6"/>
+<rect class="tag tag-design" x="552" y="452" width="22" height="20" rx="4"/>
+<text class="tagtext" x="563" y="467" text-anchor="middle">B</text>
+<text class="t-title" x="582" y="467">Paired across donors</text>
+<text class="t-body" x="552" y="493.5">Every line receives both arms. The</text>
+<text class="t-body" x="552" y="512">mean effect is tested against the</text>
+<text class="t-body" x="552" y="530.5">variation in response between donors.</text>
 </a>
-<g>
-<rect class="node node-question" x="720" y="455.5" width="460" height="89" rx="22"/>
-<text class="t-title" x="734" y="482.5">How large is the effect in SDs across lines?</text>
-<text class="t-body" x="734" y="509">One SD is the spread of a single sample across unrelated</text>
-<text class="t-body" x="734" y="527.5">lines.</text>
-</g>
-<a href="#between" class="leaf-link" aria-label="2 SD or more. Open the calculator for this design.">
-<rect class="node node-leaf" x="636" y="590.5" width="204" height="214" rx="6"/>
-<rect class="tag tag-leaf" x="650" y="602.5" width="22" height="20" rx="4"/>
-<text class="tagtext" x="661" y="617.5" text-anchor="middle">C</text>
-<text class="t-title" x="680" y="617.5">2 SD or more</text>
-<text class="t-body" x="650" y="644">Three to five donors per</text>
-<text class="t-body" x="650" y="662.5">group reach 80% power.</text>
-<text class="t-body" x="650" y="688">With five, a significant</text>
-<text class="t-body" x="650" y="706.5">estimate sits within 3%</text>
-<text class="t-body" x="650" y="725">of the true effect.</text>
-<text class="t-body" x="650" y="750.5">Use it when earlier data</text>
-<text class="t-body" x="650" y="769">show an effect this</text>
-<text class="t-body" x="650" y="787.5">large.</text>
+<a href="#between" class="leaf-link" aria-label="Between donors. Open the calculation for this design.">
+<rect class="node node-design" x="834" y="440" width="432" height="125" rx="6"/>
+<rect class="tag tag-design" x="848" y="452" width="22" height="20" rx="4"/>
+<text class="tagtext" x="859" y="467" text-anchor="middle">C</text>
+<text class="t-title" x="878" y="467">Between donors</text>
+<text class="t-body" x="848" y="493.5">Patient lines against control lines, with the line as the unit. One</text>
+<text class="t-body" x="848" y="512">SD is the spread of one sample across unrelated lines.</text>
 </a>
-<a href="#between" class="leaf-link" aria-label="1 to 1.5 SD. Open the calculator for this design.">
-<rect class="node node-leaf" x="854" y="590.5" width="204" height="188.5" rx="6"/>
-<rect class="tag tag-leaf" x="868" y="602.5" width="22" height="20" rx="4"/>
-<text class="tagtext" x="879" y="617.5" text-anchor="middle">C</text>
-<text class="t-title" x="898" y="617.5">1 to 1.5 SD</text>
-<text class="t-body" x="868" y="644">Four to thirteen donors</text>
-<text class="t-body" x="868" y="662.5">per group reach 80%</text>
-<text class="t-body" x="868" y="681">power.</text>
-<text class="t-body" x="868" y="706.5">Five give 38 to 95%</text>
-<text class="t-body" x="868" y="725">power, and a significant</text>
-<text class="t-body" x="868" y="743.5">estimate overstates the</text>
-<text class="t-body" x="868" y="762">effect by up to 1.4 times.</text>
-</a>
-<a href="#between" class="leaf-link" aria-label="Below 1 SD. Open the calculator for this design.">
-<rect class="node node-caution" x="1072" y="590.5" width="212" height="269.5" rx="6"/>
-<rect class="tag tag-caution" x="1086" y="602.5" width="22" height="20" rx="4"/>
-<text class="tagtext" x="1097" y="617.5" text-anchor="middle">C</text>
-<text class="t-title" x="1116" y="617.5">Below 1 SD</text>
-<text class="t-body" x="1086" y="644">Sporadic Alzheimer's</text>
-<text class="t-body" x="1086" y="662.5">disease sits at 0.34 SD for</text>
-<text class="t-body" x="1086" y="681">the median protein and</text>
-<text class="t-body" x="1086" y="699.5">0.75 SD for the top tenth.</text>
-<text class="t-body" x="1086" y="725">These need 46 to 93 and</text>
-<text class="t-body" x="1086" y="743.5">11 to 21 donors per group.</text>
-<text class="t-body" x="1086" y="769">Five donors give 9 to 13%</text>
-<text class="t-body" x="1086" y="787.5">and 24 to 44% power, and</text>
-<text class="t-body" x="1086" y="806">a significant estimate</text>
-<text class="t-body" x="1086" y="824.5">overstates the effect 1.4</text>
-<text class="t-body" x="1086" y="843">to 3.4 times.</text>
-</a>
-<line class="band-rule" x1="16" y1="904" x2="1284" y2="904"/>
-<text class="band-title" x="16" y="927">In every design</text>
-<g>
-<rect class="node node-rule" x="16" y="938" width="244" height="164.5" rx="6"/>
-<text class="t-title" x="30" y="965">The line is the unit</text>
-<text class="t-body" x="30" y="1011.5">Organoids analysed as</text>
-<text class="t-body" x="30" y="1030">independent samples give 11</text>
-<text class="t-body" x="30" y="1048.5">to 54% false positives at a</text>
-<text class="t-body" x="30" y="1067">nominal 5%.</text>
-</g>
-<g>
-<rect class="node node-rule" x="272" y="938" width="244" height="164.5" rx="6"/>
-<text class="t-title" x="286" y="965">Replicates run out</text>
-<text class="t-body" x="286" y="1011.5">Six organoids from a line are</text>
-<text class="t-body" x="286" y="1030">worth 1.4 to 3 independent</text>
-<text class="t-body" x="286" y="1048.5">observations, and no number is</text>
-<text class="t-body" x="286" y="1067">worth more than 1/ICC.</text>
-</g>
-<g>
-<rect class="node node-rule" x="528" y="938" width="244" height="164.5" rx="6"/>
-<text class="t-title" x="542" y="965">State what the design can</text>
-<text class="t-title" x="542" y="985">detect</text>
-<text class="t-body" x="542" y="1011.5">Give the smallest effect</text>
-<text class="t-body" x="542" y="1030">detected with 80% power</text>
-<text class="t-body" x="542" y="1048.5">before reading a hit or a null.</text>
-</g>
-<g>
-<rect class="node node-rule" x="784" y="938" width="244" height="164.5" rx="6"/>
-<text class="t-title" x="798" y="965">Significant effects are</text>
-<text class="t-title" x="798" y="985">overstated</text>
-<text class="t-body" x="798" y="1011.5">When power is low, the</text>
-<text class="t-body" x="798" y="1030">estimates that reach</text>
-<text class="t-body" x="798" y="1048.5">significance are the large</text>
-<text class="t-body" x="798" y="1067">ones. Report how far they are</text>
-<text class="t-body" x="798" y="1085.5">expected to overstate.</text>
-</g>
-<g>
-<rect class="node node-rule" x="1040" y="938" width="244" height="164.5" rx="6"/>
-<text class="t-title" x="1054" y="965">Donor variance needs</text>
-<text class="t-title" x="1054" y="985">many lines</text>
-<text class="t-body" x="1054" y="1011.5">At a true ICC of 20% the</text>
-<text class="t-body" x="1054" y="1030">estimate from three lines falls</text>
-<text class="t-body" x="1054" y="1048.5">anywhere between 0 and 65%,</text>
-<text class="t-body" x="1054" y="1067">and a third of estimates are</text>
-<text class="t-body" x="1054" y="1085.5">exactly zero.</text>
-</g>
+<rect class="grid-head" x="16" y="579" width="1256" height="73.5"/>
+<text class="row-label" x="26" y="620.25">If the true effect is</text>
+<text class="case" x="310" y="620.25" text-anchor="middle">1.2-fold change</text>
+<text class="case" x="458" y="620.25" text-anchor="middle">1.5-fold change</text>
+<text class="case" x="606" y="611" text-anchor="middle">Response below</text>
+<text class="case" x="606" y="629.5" text-anchor="middle">1.1-fold</text>
+<text class="case" x="754" y="611" text-anchor="middle">Response of 1.1 to</text>
+<text class="case" x="754" y="629.5" text-anchor="middle">1.2-fold</text>
+<text class="case" x="902" y="620.25" text-anchor="middle">2 SD</text>
+<text class="case" x="1050" y="620.25" text-anchor="middle">1 SD</text>
+<text class="case" x="1198" y="601.75" text-anchor="middle">0.34 to 0.75 SD, as</text>
+<text class="case" x="1198" y="620.25" text-anchor="middle">in Alzheimer's</text>
+<text class="case" x="1198" y="638.75" text-anchor="middle">cortex</text>
+<text class="row-label" x="26" y="676.25">Power</text>
+<text class="val" x="310" y="676.75" text-anchor="middle">25%</text>
+<text class="val" x="458" y="676.75" text-anchor="middle">81%</text>
+<text class="val" x="606" y="676.75" text-anchor="middle">11 to 17%</text>
+<text class="val" x="754" y="676.75" text-anchor="middle">60 to 84%</text>
+<text class="val" x="902" y="676.75" text-anchor="middle">79%</text>
+<text class="val" x="1050" y="676.75" text-anchor="middle">29%</text>
+<text class="val" x="1198" y="676.75" text-anchor="middle">8 to 18%</text>
+<text class="row-label" x="26" y="714.75">A significant result overstates</text>
+<text class="row-label" x="26" y="733.25">the effect by</text>
+<text class="val" x="310" y="724.5" text-anchor="middle">1.7 times</text>
+<text class="val" x="458" y="724.5" text-anchor="middle">1.07 times</text>
+<text class="val" x="606" y="724.5" text-anchor="middle">1.8 to 2.3 times</text>
+<text class="val" x="754" y="724.5" text-anchor="middle">1.05 to 1.15 times</text>
+<text class="val" x="902" y="724.5" text-anchor="middle">1.08 times</text>
+<text class="val" x="1050" y="724.5" text-anchor="middle">1.6 times</text>
+<text class="val" x="1198" y="724.5" text-anchor="middle">2.0 to 4.0 times</text>
+<text class="row-label" x="26" y="771.75">A significant result points the</text>
+<text class="row-label" x="26" y="790.25">wrong way in</text>
+<text class="val" x="310" y="781.5" text-anchor="middle">Under 1%</text>
+<text class="val" x="458" y="781.5" text-anchor="middle">0%</text>
+<text class="val" x="606" y="781.5" text-anchor="middle">1 to 3%</text>
+<text class="val" x="754" y="781.5" text-anchor="middle">0%</text>
+<text class="val" x="902" y="781.5" text-anchor="middle">0%</text>
+<text class="val" x="1050" y="781.5" text-anchor="middle">Under 1%</text>
+<text class="val" x="1198" y="781.5" text-anchor="middle">1 to 10%</text>
+<text class="row-label" x="26" y="828.75">False positives when</text>
+<text class="row-label" x="26" y="847.25">replicates are analysed as</text>
+<text class="row-label" x="26" y="865.75">samples</text>
+<text class="cell-note" x="384" y="847.75" text-anchor="middle">Does not arise. The replicate is the unit.</text>
+<text class="cell-note" x="680" y="847.75" text-anchor="middle">Not calculated on this page.</text>
+<text class="val" x="1050" y="847.75" text-anchor="middle">11 to 37%</text>
+<text class="row-label" x="26" y="904.25">Donors who respond against</text>
+<text class="row-label" x="26" y="922.75">the average</text>
+<text class="val" x="606" y="914" text-anchor="middle">20 to 31%</text>
+<text class="val" x="754" y="914" text-anchor="middle">1 to 6%</text>
+<text class="row-label" x="26" y="961.25">Panels in full agreement that</text>
+<text class="row-label" x="26" y="979.75">include such a donor</text>
+<text class="val" x="606" y="971" text-anchor="middle">37 to 42%</text>
+<text class="val" x="754" y="971" text-anchor="middle">1 to 9%</text>
+<text class="row-label" x="26" y="1018.25">People shown to respond that</text>
+<text class="row-label" x="26" y="1036.75">way when all lines agree</text>
+<text class="val" x="680" y="1028" text-anchor="middle">At least 55%</text>
+<text class="row-label" x="26" y="1075.25">Power to detect that donors</text>
+<text class="row-label" x="26" y="1093.75">differ</text>
+<text class="val" x="606" y="1085" text-anchor="middle">28 to 60%</text>
+<text class="val" x="754" y="1085" text-anchor="middle">28 to 62%</text>
+<text class="row-label" x="26" y="1132.25">No carrier of a 5% variant</text>
+<text class="row-label" x="26" y="1150.75">among the lines</text>
+<text class="val" x="680" y="1142" text-anchor="middle">60%</text>
+<text class="val" x="1050" y="1142" text-anchor="middle">60% in each group</text>
+<rect class="grid-block" x="241" y="885.5" width="286" height="275" rx="5"/>
+<text class="cell-note" x="384" y="1027.5" text-anchor="middle">One line cannot show this.</text>
+<rect class="grid-block" x="833" y="885.5" width="434" height="218" rx="5"/>
+<text class="cell-note" x="1050" y="989.75" text-anchor="middle">No line receives both conditions, so a donor has no response to</text>
+<text class="cell-note" x="1050" y="1008.25" text-anchor="middle">compare.</text>
+<path class="grid-line" d="M16,652.5 H1272"/>
+<path class="grid-line" d="M16,691 H1272"/>
+<path class="grid-line" d="M16,748 H1272"/>
+<path class="grid-line" d="M16,805 H1272"/>
+<path class="grid-line" d="M16,880.5 H1272"/>
+<path class="grid-line" d="M16,937.5 H236"/>
+<path class="grid-line" d="M532,937.5 H828"/>
+<path class="grid-line" d="M16,994.5 H236"/>
+<path class="grid-line" d="M532,994.5 H828"/>
+<path class="grid-line" d="M16,1051.5 H236"/>
+<path class="grid-line" d="M532,1051.5 H828"/>
+<path class="grid-line" d="M16,1108.5 H236"/>
+<path class="grid-line" d="M532,1108.5 H1272"/>
+<path class="grid-line" d="M16,1165.5 H1272"/>
+<path class="grid-line grid-line-strong" d="M236,579 V1165.5"/>
+<path class="grid-line grid-line-strong" d="M532,579 V1165.5"/>
+<path class="grid-line grid-line-strong" d="M828,579 V1165.5"/>
+<path class="grid-line grid-line-strong" d="M1272,579 V1165.5"/>
+<path class="grid-line grid-line-strong" d="M16,579 V1165.5"/>
+<path class="grid-line grid-line-strong" d="M16,579 H1272"/>
+<path class="grid-line grid-line-strong" d="M16,1165.5 H1272"/>
+<path class="grid-line" d="M384,579 V805"/>
+<path class="grid-line" d="M680,579 V805"/>
+<path class="grid-line" d="M680,880.5 V994.5"/>
+<path class="grid-line" d="M680,1051.5 V1108.5"/>
+<path class="grid-line" d="M976,579 V805"/>
+<path class="grid-line" d="M1124,579 V805"/>
+<path class="edge edge-dashed" d="M1272,615.75 H1286 V176 H915" marker-end="url(#arrowd)"/>
+<text class="edge-label" x="1278" y="148" text-anchor="end">Find the target in the cohort,</text>
+<text class="edge-label" x="1278" y="165" text-anchor="end">then return with a factor to apply</text>
+<text class="t-note" x="16" y="1191.5">Five organoids per arm in A, with the spread of protein within a cerebral organoid line. Five donors with six replicates per arm in B, with the responses measured in stimulated macrophages. Five lines per group</text>
+<text class="t-note" x="16" y="1208.5">with one sample per line in C.</text>
+<text class="t-note" x="16" y="1225.5">Every test is two-sided at p &lt; 0.05 on one readout. The false positive row assumes six replicates per line and a donor share of variation between 10 and 65%.</text>
 </svg>
   </div>
-  <p class="hint">Numbers on the diagram are for 80% power at p &lt; 0.05 on one feature. Designs A and B use the SD of protein abundance within a cerebral organoid line and five organoids per arm, and B takes the variation in response between donors measured in stimulated macrophages. Design C uses six replicates per donor and ICCs from 20 to 65%, and its Alzheimer's figures take the organoid ICC of 62% as the upper value. Select a design to change these values.</p>
+  <p class="hint">The grid reads every design through the same rows, because power is one of several things a design has to deliver. Design A uses the SD of protein abundance within a cerebral organoid line (0.28 log2). Design B uses the size of response and the variation in response between donors measured in stimulated macrophages. Design C states the effect in SDs across lines, and its last column is the range measured in Alzheimer's disease cortex, given as one example of a sporadic disease. Select a design to change these values.</p>
 </section>
 
 <section aria-labelledby="calc-h" id="calculator">
@@ -456,11 +455,11 @@ footer { color: var(--ink-2); font-size: 0.85rem; border-top: 1px solid var(--li
         <div class="pair">
           <div class="field">
             <label for="c-sd">SD across lines (log2)</label>
-            <input type="number" id="c-sd" min="0.001" step="0.001" value="0.469">
+            <input type="number" id="c-sd" min="0.001" step="0.001" value="0.267">
           </div>
           <div class="field">
             <label for="c-icc">ICC (%)</label>
-            <input type="number" id="c-icc" min="0" max="99" step="0.1" value="62.3">
+            <input type="number" id="c-icc" min="0" max="99" step="0.1" value="20">
           </div>
         </div>
         <div class="pair">
@@ -470,7 +469,7 @@ footer { color: var(--ink-2); font-size: 0.85rem; border-top: 1px solid var(--li
           </div>
           <div class="field">
             <label for="c-k">Replicates per donor</label>
-            <input type="number" id="c-k" min="1" max="1000" step="1" value="6">
+            <input type="number" id="c-k" min="1" max="1000" step="1" value="1">
           </div>
         </div>
         <div class="pair">
@@ -523,7 +522,7 @@ footer { color: var(--ink-2); font-size: 0.85rem; border-top: 1px solid var(--li
         <div class="field">
           <label for="d-icc">True ICC (%)</label>
           <input type="number" id="d-icc" min="1" max="99" step="1" value="20">
-          <small>Measured medians: 10% for iPSC protein, 19 to 62% for iPSC RNA-seq, 62 to 68% for organoid protein.</small>
+          <small>Measured medians: 10% for iPSC protein within a batch, 35 to 62% for iPSC RNA within a batch, and 19% in one RNA-seq dataset with no batch recorded.</small>
         </div>
       </form>
       <div class="out">
@@ -924,7 +923,6 @@ const Calc = (function () {
   const $ = function (id) { return document.getElementById(id); };
 
   const BETWEEN = [
-    { id: "organoid", label: "Cerebral organoids, protein (DIA)", source: "This study", lines: 5, sd: 0.469, icc: 0.6231, k: 6, note: "Within diagnosis, from five lines. The SD combines the between-line SD of 0.373 and the within-line SD of 0.284." },
     { id: "organoid-rna", label: "Cerebral organoids, RNA-seq", source: "Zhao 2020", lines: 20, sd: 0.267, icc: null, k: 1, note: "One sample per line, so the ICC does not enter." },
     { id: "ipsc-prot", label: "iPSCs, protein (TMT)", source: "Mirauta 2020", lines: 151, sd: 0.236, icc: 0.1001, k: 6, note: "ICC within TMT batch." },
     { id: "ipsc-rna-m", label: "iPSCs, RNA-seq", source: "Mirauta 2020", lines: 151, sd: 0.216, icc: 0.3485, k: 6, note: "ICC within batch." },
@@ -933,8 +931,8 @@ const Calc = (function () {
     { id: "macro", label: "Macrophages, RNA-seq", source: "Alasoo 2018", lines: 84, sd: 0.279, icc: null, k: 6, note: "ICC not measured in this dataset. The value entered is kept." },
     { id: "cardio", label: "Cardiomyocytes, RNA-seq", source: "Knowles 2018", lines: 41, sd: 0.314, icc: null, k: 6, note: "ICC not measured in this dataset. The value entered is kept." },
     { id: "sensory", label: "Sensory neurons, RNA-seq", source: "Schwartzentruber 2018", lines: 102, sd: 0.547, icc: null, k: 6, note: "ICC not measured in this dataset. The value entered is kept." },
-    { id: "ineuron", label: "iNeurons, protein (label-free)", source: "This study", lines: 40, sd: 0.453, icc: null, k: 1, note: "One sample per line, so the ICC does not enter." },
-    { id: "iastro", label: "iAstrocytes, protein (TMT)", source: "This study", lines: 44, sd: 0.156, icc: null, k: 1, note: "One sample per line, so the ICC does not enter." },
+    { id: "ineuron", label: "iNeurons, protein (label-free)", source: "ROSMAP iPSC lines", lines: 40, sd: 0.453, icc: null, k: 1, note: "One sample per line, so the ICC does not enter." },
+    { id: "iastro", label: "iAstrocytes, protein (TMT)", source: "ROSMAP iPSC lines", lines: 44, sd: 0.156, icc: null, k: 1, note: "One sample per line, so the ICC does not enter." },
     { id: "cortex", label: "Human cortex, protein (TMT)", source: "AMP-AD Diverse Cohorts, frontal cortex", lines: 814, sd: 0.161, icc: null, k: 1, note: "One sample per donor, so the ICC does not enter." },
     { id: "cortex-rna", label: "Human cortex, RNA-seq", source: "AMP-AD Diverse Cohorts, frontal cortex", lines: 488, sd: 0.509, icc: null, k: 1, note: "One sample per donor, so the ICC does not enter. The SD is the residual of the AD contrast." }
   ];

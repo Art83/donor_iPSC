@@ -19,12 +19,12 @@
 #   - Cuomo et al., Nat Commun, 2020 (125 donors, scRNA-seq endoderm):
 #       dynamic eQTLs during differentiation, donor effects on cell composition.
 #
-# ICC grid, set on values measured in scripts 00 and 07:
+# ICC grid, set on values measured in script 00:
 #   0.10  iPSC protein, lines of one donor (Mirauta)
 #   0.20  iPSC RNA-seq, lines of one donor (Kilpinen)
 #   0.35  iPSC RNA within batch (Mirauta, Kilpinen arrays)
-#   0.50  iPSC RNA within batch (Carcamo-Orive, 0.52 to 0.62)
-#   0.65  organoid protein, organoids of one line (0.62 to 0.68)
+#   0.50  iPSC RNA within batch, lower value (Carcamo-Orive, 0.52)
+#   0.65  iPSC RNA within batch, upper value (Carcamo-Orive, 0.62)
 #
 # Uses one-way and two-way ANOVA decompositions (exact F-tests, no iterative
 # optimisation, no singular fits, lme4 was attempted but it struggles due to singularity). For the batch-confounding analysis, 

@@ -14,8 +14,6 @@
 #                                band x sex
 #                     Peng       between animals, within batch x genotype x age
 #   between genome  between donors or lines
-#                     organoid   line x timepoint means after timepoint
-#                                centring, minus the within-line share
 #                     iA, iN     across donor lines, one sample per line, so
 #                                differentiation and technical variance are in it
 #                     brain      across donors minus technical. DC uses donors
@@ -152,21 +150,6 @@ cell <- paste(os$genome, os$age, sep = "|")
 w_org <- pooled_within(O, cell)
 add("organoid", "within genome", w_org$var, "between organoids within line x timepoint")
 
-between_lines <- function(strata) {
-  # variance of line x timepoint means after removing the strata means, minus
-  # what the within-line variance contributes to a mean of n organoids
-  means <- group_means(centre_within(O, strata), cell)
-  n0 <- mean(table(cell))
-  var_means <- rowSums(means^2, na.rm = TRUE) / (rowSums(!is.na(means)) - length(unique(strata)))
-  pmax(var_means - w_org$var / n0, 0)
-}
-b_org    <- between_lines(os$age)
-b_org_dx <- between_lines(paste(os$condition, os$age, sep = "|"))
-add("organoid", "between genome", b_org,
-    "line x timepoint means after timepoint centring, minus within/n")
-add("organoid", "between genome, within diagnosis", b_org_dx,
-    "as above, after removing diagnosis x timepoint means")
-add("organoid", "total", b_org + w_org$var, "one organoid per line, between plus within")
 cat(sprintf("organoid: %d line x timepoint cells, %d organoids, about %.1f per cell\n",
             w_org$n_groups, w_org$n_samples, mean(table(cell))))
 
@@ -263,19 +246,6 @@ for (tag in c("ROSMAP DLPFC", "DC frontal", "DC temporal")) {
   specs[[length(specs) + 1]] <- spec("technical_share", tag, "of total variance", median(share),
                                      q(share, .25), q(share, .75), "quartiles across proteins")
 }
-w <- sd_of("organoid", "within genome")
-for (comp in c("between genome", "between genome, within diagnosis")) {
-  b <- sd_of("organoid", comp)
-  j <- intersect(names(w), names(b))
-  icc <- b[j]^2 / (w[j]^2 + b[j]^2)
-  label <- if (comp == "between genome") "all lines" else "within diagnosis"
-  cat(sprintf("  organoid     line ICC, %-18s                  %.2f   [quartiles %.2f, %.2f]  (n=%d)\n",
-              label, median(icc), q(icc, .25), q(icc, .75), length(j)))
-  cat(sprintf("  organoid     effective sample size of 5 organoids of one line (%s): %.2f\n",
-              label, 5 / (1 + 4 * median(icc))))
-  specs[[length(specs) + 1]] <- spec("line_icc", "organoid", label, median(icc), q(icc, .25),
-                                     q(icc, .75), "quartiles across proteins", feeds = "01 05")
-}
 
 cat("\nTMT RATIO SYSTEMS ON SHARED PROTEINS, SD relative to the DC frontal between-donor SD\n")
 ref <- sd_of("DC frontal", "between genome")
@@ -296,7 +266,7 @@ cat("\n  organoid (DIA) and Peng (TMT intensities) are not in this block because
 
 # SD across donors or lines as a study with one sample per donor would see it
 for (s in list(c("DC frontal", "total"), c("ROSMAP DLPFC", "total"), c("iA", "between genome"),
-               c("iN", "between genome"), c("organoid", "total"))) {
+               c("iN", "between genome"))) {
   d <- sd_of(s[1], s[2])
   specs[[length(specs) + 1]] <- spec("line_sd_log2", s[1], "one sample per donor or line", median(d),
                                      q(d, .25), q(d, .75), "quartiles across proteins")
